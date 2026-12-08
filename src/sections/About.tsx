@@ -27,7 +27,7 @@ export function About() {
             {CLINIC.yearsInMarket} anos ajudando a escolher o certificado certo
           </h2>
           <p data-reveal className="mt-5 max-w-[38rem] text-pretty text-ink-muted">
-            A SB Company é agente autorizada de certificação digital há {CLINIC.yearsInMarket} anos. A {CLINIC.owner} atende pessoalmente: entende para que você precisa do certificado, indica o tipo certo e acompanha a emissão, o suporte e a renovação.
+            A SB Company é agente autorizada de certificação digital há {CLINIC.yearsInMarket} anos. A {CLINIC.owner} atende pessoalmente: entende para qual finalidade você precisa do certificado e indica o tipo certo para a sua necessidade. Depois da emissão, você conta com suporte para qualquer dúvida ou dificuldade.
           </p>
 
           <ul data-stagger data-draw className="mt-10 grid sm:grid-cols-2 sm:gap-x-10">

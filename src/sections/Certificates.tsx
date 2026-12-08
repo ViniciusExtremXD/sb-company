@@ -1,6 +1,6 @@
 import { Check } from "@phosphor-icons/react";
 import { CERTIFICATES, nbh } from "../data/site";
-import { PrimaryCta } from "../components/cta";
+import { PrimaryCta, TextLink } from "../components/cta";
 import { CONTAINER } from "../components/ui";
 
 /*
@@ -47,8 +47,9 @@ export function Certificates() {
           ))}
         </div>
 
-        <div data-reveal className="mt-12">
+        <div data-reveal className="mt-12 flex flex-wrap items-center gap-x-7 gap-y-4">
           <PrimaryCta location="certificados">Quero o meu certificado</PrimaryCta>
+          <TextLink href="#onde-usar">Ver onde cada certificado é aceito</TextLink>
         </div>
       </div>
     </section>

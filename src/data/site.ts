@@ -218,6 +218,89 @@ export const VIDEOS = [
   },
 ];
 
+/* ───────────────────────── Onde usar (PDF "Usos Gerais", 3 páginas, enviado pela Sabrina em 08/12) ─────────────────────────
+ * Por sistema: quais tipos aceita para empresa (e-CNPJ) e para pessoa física (e-CPF).
+ * "A1 e A3" = os dois tipos; "A3" = só A3; null = não usa esse certificado. nfe: certificado NF-e.
+ */
+type Kind = "A1 e A3" | "A3" | null;
+export type Use = { name: string; desc?: string; cnpj: Kind; cpf: Kind; nfe?: Kind };
+
+const all = { cnpj: "A1 e A3", cpf: "A1 e A3" } as const;
+const pj = { cnpj: "A1 e A3", cpf: null } as const;
+const pf = { cnpj: null, cpf: "A1 e A3" } as const;
+
+export const USES: { group: string; items: Use[] }[] = [
+  {
+    group: "Receita Federal",
+    items: [
+      { name: "e-CAC", desc: "Central de Serviços da Receita Federal", ...all },
+      { name: "DIRPF", desc: "Imposto de Renda Pessoa Física", ...pf },
+      { name: "DCTF", desc: "Débitos e Créditos Tributários Federais", ...all },
+      { name: "PERDCOMP", desc: "Restituição, ressarcimento e compensação", ...all },
+      { name: "DIRF", desc: "Imposto de Renda Retido na Fonte", ...pj },
+      { name: "DIPJ", desc: "Informações Econômico-Fiscais da Pessoa Jurídica", ...all },
+      { name: "DIMOB", desc: "Atividades imobiliárias", ...all },
+      { name: "DIMOF", desc: "Movimentação financeira", ...all },
+      { name: "DEREX", desc: "Recursos em moeda estrangeira de exportações", ...all },
+      { name: "DACON", desc: "Apuração de contribuições sociais", ...all },
+      { name: "DOI", desc: "Operações imobiliárias", cnpj: "A3", cpf: "A3" },
+      { name: "DBF", desc: "Benefícios fiscais", ...pj },
+      { name: "DCIDE", desc: "Dedução da CIDE", ...pj },
+      { name: "DCP", desc: "Crédito presumido do IPI", ...pj },
+      { name: "DCRED", desc: "Operações com cartão de crédito", ...pj },
+      { name: "DIF", desc: "Declaração Especial de Informações Fiscais", ...pj },
+      { name: "DIPI-TIP", desc: "Informações econômico-fiscais", ...pj },
+      { name: "DNF", desc: "Demonstrativo de notas fiscais", ...pj },
+      { name: "DPREV", desc: "Tributação de planos previdenciários", ...pj },
+      { name: "DTTA", desc: "Transferência de titularidade de ações", ...pj },
+    ],
+  },
+  {
+    group: "SPED e escrituração",
+    items: [
+      { name: "SPED Fiscal", ...all },
+      { name: "SPED Contábil", cnpj: null, cpf: "A3" },
+      { name: "ECD", desc: "Escrituração Contábil Digital", cnpj: null, cpf: "A3" },
+      { name: "EFD", desc: "Escrituração Fiscal Digital", ...all },
+      { name: "EFD Contribuições", ...pj },
+    ],
+  },
+  {
+    group: "Notas fiscais",
+    items: [{ name: "Emissão de notas fiscais", desc: "Também aceita o certificado NF-e", ...pj, nfe: "A1 e A3" }],
+  },
+  {
+    group: "Justiça",
+    items: [
+      { name: "e-DOC", desc: "Sistema da Justiça do Trabalho", ...pf },
+      { name: "e-PET", desc: "Petição eletrônica", ...pf },
+      { name: "Justiça Federal", cnpj: null, cpf: "A3" },
+    ],
+  },
+  {
+    group: "Saúde",
+    items: [
+      { name: "DMED", desc: "Declaração de serviços médicos", ...pj },
+      { name: "SISREL", desc: "Ressarcimento ao SUS", ...pf },
+      { name: "TISS", desc: "Troca de informação em saúde", ...all },
+    ],
+  },
+  {
+    group: "Outros órgãos",
+    items: [
+      { name: "Caixa Econômica Federal", ...all },
+      { name: "Ministério do Trabalho", ...all },
+      { name: "Educação", ...all },
+      { name: "Exército", ...all },
+      { name: "Segurança privada", ...pj },
+      { name: "Administração pública", ...pj },
+      { name: "Zona Franca de Manaus", ...pj },
+      { name: "DETRAN", cnpj: null, cpf: "A3" },
+      { name: "Comércio exterior", cnpj: null, cpf: "A3" },
+    ],
+  },
+];
+
 /* ───────────────────────── Antes de contratar (artes "Comprou o certificado errado?" e "O erro que você deve evitar") ───────────────────────── */
 
 export const CHECKLIST = [

@@ -85,7 +85,7 @@ export function Contact() {
             </figcaption>
           </figure>
           <div className="py-5 text-[0.96rem] text-ink-muted">
-            Responsável: <span className="font-medium text-navy-500">{CLINIC.owner}</span>. Agente autorizada, {CLINIC.yearsInMarket} anos no mercado.
+            Responsável: <span className="font-medium text-navy-500">{CLINIC.owner}</span>. Há {CLINIC.yearsInMarket} anos no mercado de certificado digital e vendas. A primeira na Baixada Fluminense!
           </div>
         </div>
       </div>

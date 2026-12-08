@@ -8,7 +8,7 @@ import { SECTION_GRID, SectionHead } from "../components/ui";
  */
 export function Prices() {
   return (
-    <section id="precos" className="bg-white py-16 sm:py-20 lg:py-28">
+    <section id="precos" className="border-t border-rule bg-paper py-16 sm:py-20 lg:py-28">
       <div className={SECTION_GRID}>
         <SectionHead title="Tabela de preços">
           <p>Os certificados mais procurados, com valor fechado. Na dúvida entre um e outro, a Sabrina confere com você antes de emitir.</p>
