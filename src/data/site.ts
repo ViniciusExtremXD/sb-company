@@ -168,7 +168,7 @@ export const TYPES = {
     cells: ["Em uma mídia: token ou cartão", "2 anos", "Mais segurança para as suas operações", "Empresas e profissionais que precisam de mais estabilidade e controle"],
   },
   note: "A instalação não muda; o que muda é apenas a forma de aquisição. Os dois servem para pessoas físicas e jurídicas.",
-  threeYears: "E o certificado de 3 anos? Não está mais disponível. A mudança vem da migração da cadeia v5 para a v12, conforme as novas normas da ICP-Brasil.",
+  threeYears: "E o A3 de 3 anos? Está suspenso por enquanto, por causa da migração da cadeia v5 para a v12 da ICP-Brasil. Quando voltar a ser emitido, ele entra na tabela.",
 };
 
 /* ───────────────────────── Preços (PDF "Proposta_SB_Company_Tabela_de_Precos", 08/12/2026) ───────────────────────── */
@@ -265,7 +265,7 @@ export const STEPS = [
 export const FAQ = [
   { q: "Qual a diferença entre e-CPF e e-CNPJ?", a: "O e-CPF é a identidade digital da pessoa física. O e-CNPJ é a identidade digital da empresa e permite fazer operações em nome da pessoa jurídica." },
   { q: "Qual a diferença entre o certificado A1 e o A3?", a: "O A1 fica em um arquivo seguro no seu computador e vale por 1 ano. O A3 fica em uma mídia, token ou cartão, e vale por 2 anos. Os dois servem para pessoas físicas e jurídicas." },
-  { q: "Ainda existe certificado de 3 anos?", a: "Não. O certificado de 3 anos não está mais disponível, por causa da migração da cadeia v5 para a v12, conforme as novas normas da ICP-Brasil." },
+  { q: "Ainda existe certificado de 3 anos?", a: "Hoje, não. O A3 de 3 anos (token ou cartão) está suspenso por enquanto, por causa da migração da cadeia v5 para a v12, conforme as novas normas da ICP-Brasil. Quando voltar a ser emitido, a Sabrina avisa." },
   { q: "Quanto custa o certificado digital?", a: "e-CPF A1 por R$ 130 e e-CNPJ A1 por R$ 190. O A3 sem mídia sai por R$ 150 (e-CPF) e R$ 380 (e-CNPJ); com token, R$ 400 e R$ 480. Certificados de médicos, engenheiros e outros profissionais liberais são sob consulta." },
   { q: "Posso deixar meu certificado com outra pessoa?", a: "Não. O certificado é intransferível: é a sua identidade digital, como um cartão de crédito com a senha. Nas mãos de terceiros, pode trazer problemas para você e para a sua empresa." },
   { q: "Para que serve o certificado digital?", a: "Para assinar documentos com validade jurídica, acessar sistemas do governo, como Receita e e-Social, entregar declarações e fazer outras operações que exigem identificação digital." },
