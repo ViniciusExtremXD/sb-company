@@ -1,5 +1,5 @@
 import { EnvelopeSimple, InstagramLogo, MapPin, Phone, WhatsappLogo } from "@phosphor-icons/react";
-import { CLINIC } from "../data/site";
+import { CLINIC, photo } from "../data/site";
 import { EmailLink, InstagramLink, MapsLink, PhoneLink, PrimaryCta, WhatsAppLink } from "../components/cta";
 import { SECTION_GRID, SectionHead } from "../components/ui";
 
@@ -67,6 +67,23 @@ export function Contact() {
             </span>
             <InstagramLogo weight="fill" className={icon} />
           </InstagramLink>
+          <figure className="grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-center gap-5 border-b border-rule py-6 sm:gap-8">
+            <div className="overflow-hidden rounded-[10px] bg-navy-800">
+              <img
+                src={photo("caneca-sb").src}
+                width={photo("caneca-sb").width}
+                height={photo("caneca-sb").height}
+                alt="Caneca preta com o logo dourado da SB Company"
+                loading="lazy"
+                decoding="async"
+                className="aspect-[4/3] h-full w-full object-cover"
+              />
+            </div>
+            <figcaption>
+              <span className="block text-[1.12rem] font-medium leading-snug text-navy-500">Vai ser presencial?</span>
+              <span className="mt-1 block text-pretty text-[0.96rem] text-ink-muted">Aproveite e venha tomar um café com a Sabrina enquanto ela cuida do seu certificado.</span>
+            </figcaption>
+          </figure>
           <div className="py-5 text-[0.96rem] text-ink-muted">
             Responsável: <span className="font-medium text-navy-500">{CLINIC.owner}</span>. Agente autorizada, {CLINIC.yearsInMarket} anos no mercado.
           </div>

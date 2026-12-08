@@ -12,13 +12,14 @@ export function About() {
       <div className={`${CONTAINER} grid gap-y-10 lg:grid-cols-12 lg:items-start lg:gap-x-12`}>
         <figure className="lg:col-span-5">
           <Picture
-            name="sabrina-atendimento"
+            name="sabrina-podcast"
             parallax={5}
             sizes="(min-width: 1024px) 460px, 92vw"
-            alt="Sabrina Bastos no atendimento da SB Company"
-            position="50% 25%"
+            alt="Sabrina Bastos sorrindo, ao microfone, durante a gravação de um podcast"
+            position="45% 30%"
             className="aspect-[4/5] w-full max-w-[480px]"
           />
+          <figcaption className="mt-3 text-[0.9rem] text-ink-muted">Sabrina em gravação de podcast sobre certificado digital.</figcaption>
         </figure>
 
         <div className="lg:col-span-7 lg:pt-4">

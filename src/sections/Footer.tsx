@@ -16,7 +16,7 @@ export function Footer() {
           <WhatsAppLink
             location="rodape_destaque"
             aria-label={`Falar no WhatsApp ${CLINIC.phoneDisplay}`}
-            className="giant-phone nums relative mt-3 inline-block whitespace-nowrap text-[clamp(2.5rem,10.5vw,8.6rem)] font-medium leading-[0.95] tracking-[-0.04em] text-white"
+            className="giant-phone nums relative mt-3 inline-block whitespace-nowrap text-[clamp(2rem,6.4vw,4.6rem)] font-medium leading-[0.95] tracking-[-0.04em] text-white"
           >
             <span data-reveal="chars" className="block overflow-hidden pb-[0.08em]">
               {CLINIC.phoneDisplay}

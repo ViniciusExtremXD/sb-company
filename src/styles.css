@@ -53,14 +53,15 @@
 
 @layer components {
   /* Títulos: mesmo desenho do texto, peso médio e entrelinha curta. Sem palavra de destaque. */
+  /* Título do topo: mais contido (pedido da Sabrina, 08/12: "mais leve e profissional"). */
   .h1 {
-    font-size: clamp(2.45rem, 7.4vw, 5.6rem);
-    line-height: 1;
+    font-size: clamp(2.05rem, 5.2vw, 3.85rem);
+    line-height: 1.06;
     font-weight: 500;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.028em;
   }
   .h2 {
-    font-size: clamp(1.95rem, 4.8vw, 3.2rem);
+    font-size: clamp(1.8rem, 4.2vw, 2.8rem);
     line-height: 1.06;
     font-weight: 500;
     letter-spacing: -0.028em;
