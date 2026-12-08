@@ -53,8 +53,8 @@ export function assetUrl(path: string): string {
 /* ───────────────────────── Fotos (recortadas das artes enviadas pela cliente) ───────────────────────── */
 
 const PHOTOS = {
-  "sabrina-retrato": { widths: [500], ratio: 1.25 },
-  "sabrina-atendimento": { widths: [560], ratio: 1.25 },
+  "sabrina-podcast": { widths: [720], ratio: 1.25 },
+  "caneca-sb": { widths: [800], ratio: 0.75 },
 } as const;
 
 export type Photo = keyof typeof PHOTOS;

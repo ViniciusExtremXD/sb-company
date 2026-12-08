@@ -15,7 +15,7 @@ export function Hero() {
     <section id="topo" className="on-dark sb-night overflow-hidden text-white">
       <div className={`${CONTAINER} grid gap-y-14 pb-14 pt-10 sm:pt-14 lg:min-h-[calc(100svh-12rem)] lg:grid-cols-12 lg:items-center lg:gap-x-12 lg:pb-20 lg:pt-16`}>
         <div className="lg:col-span-7">
-          <h1 data-hero="title" className="h1 text-balance text-white lg:max-w-[12ch]">
+          <h1 data-hero="title" className="h1 text-balance text-white lg:max-w-[15ch]">
             Certificado digital e{"‑"}CPF e e{"‑"}CNPJ, sem erro na escolha
           </h1>
           <p data-hero="item" className="mt-6 max-w-[33rem] text-pretty text-[1.08rem] leading-relaxed text-navy-100 lg:mt-8 lg:text-[1.16rem]">
