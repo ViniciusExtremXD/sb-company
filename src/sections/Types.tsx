@@ -94,43 +94,50 @@ export function Types() {
 }
 
 /*
- * Validade em escala: a barra do A1 vai até 12 meses e a do A3 até 24. As barras crescem quando
- * chegam à tela (data-bars, em src/lib/motion.ts). É o único gráfico do site: mostra o dado, não enfeita.
+ * Validade em escala de 0 a 36 meses: A1 (12), A3 (24) e A3 de 3 anos (36), este tracejado porque está
+ * suspenso (áudio da Sabrina, 08/12: migração da cadeia v5 para v12). As barras crescem ao chegar à tela
+ * (data-bars, em src/lib/motion.ts). É o único gráfico do site: mostra o dado, não enfeita.
  */
 function ValidityChart() {
   const rows = [
-    { name: "A1", value: "1 ano", detail: "arquivo no computador", width: "50%", bar: "bg-navy-500 text-white", inside: false },
-    { name: "A3", value: "2 anos", detail: "token ou cartão", width: "100%", bar: "bg-gold-400 text-navy-700", inside: true },
+    { name: "A1", value: "1 ano", detail: "Arquivo no computador", width: "33.333%", bar: "bg-navy-500 text-white", suspended: false },
+    { name: "A3", value: "2 anos", detail: "Token ou cartão", width: "66.666%", bar: "bg-gold-400 text-navy-700", suspended: false },
+    { name: "A3", value: "3 anos", detail: "Token ou cartão. Suspenso por enquanto (migração da cadeia v5 para v12)", width: "100%", bar: "border border-dashed border-gold-500 bg-gold-200/40 text-gold-700", suspended: true },
   ];
   return (
     <figure data-bars className="rounded-[8px] bg-white p-5 sm:p-7">
       <figcaption className="text-[0.92rem] text-ink-muted">Validade de cada tipo</figcaption>
-      <div className="mt-5 grid grid-cols-[2.6rem_1fr] items-center gap-x-4 gap-y-3 sm:grid-cols-[3.2rem_1fr]">
+      <div className="mt-5 grid grid-cols-[2.6rem_1fr] gap-x-4 gap-y-4 sm:grid-cols-[3.2rem_1fr]">
         {rows.map((r) => (
-          <div key={r.name} className="contents">
-            <span className="font-label text-[1.7rem] font-semibold leading-none text-navy-500 sm:text-[2rem]">{r.name}</span>
-            <div className="relative h-11 sm:h-12">
-              <div
-                data-bar
-                style={{ width: r.width }}
-                className={`absolute inset-y-0 left-0 flex origin-left items-center gap-2 overflow-hidden whitespace-nowrap rounded-[6px] px-3.5 ${r.bar}`}
-              >
-                <span data-bar-label className="nums font-label text-[1.1rem] font-semibold">{r.value}</span>
-                {r.inside && <span data-bar-label className="text-[0.88rem] opacity-80 sm:text-[0.92rem]">{r.detail}</span>}
+          <div key={r.value} className="contents">
+            <span className={`pt-1.5 font-label text-[1.7rem] font-semibold leading-none sm:pt-2 sm:text-[2rem] ${r.suspended ? "text-navy-300" : "text-navy-500"}`}>{r.name}</span>
+            <div>
+              <div className="relative h-10 sm:h-11">
+                <div
+                  data-bar
+                  style={{ width: r.width }}
+                  className={`absolute inset-y-0 left-0 flex origin-left items-center gap-2 overflow-hidden whitespace-nowrap rounded-[6px] px-3.5 ${r.bar}`}
+                >
+                  <span data-bar-label className="nums font-label text-[1.1rem] font-semibold">{r.value}</span>
+                  {r.suspended && (
+                    <span data-bar-label className="rounded-[4px] bg-white/80 px-1.5 py-0.5 text-[0.78rem] font-medium">
+                      suspenso
+                    </span>
+                  )}
+                </div>
               </div>
-              {!r.inside && (
-                <span data-bar-label className="absolute inset-y-0 flex items-center pl-3 text-[0.88rem] leading-tight text-ink-muted sm:text-[0.92rem]" style={{ left: r.width }}>
-                  {r.detail}
-                </span>
-              )}
+              <p data-bar-label className="mt-1.5 text-[0.86rem] leading-snug text-ink-muted">
+                {r.detail}
+              </p>
             </div>
           </div>
         ))}
         <span />
-        <div className="nums relative flex justify-between border-t border-rule pt-2 text-[0.8rem] text-ink-muted">
+        <div className="nums relative mt-1 flex justify-between border-t border-rule pt-2 text-[0.8rem] text-ink-muted">
           <span>0</span>
-          <span className="absolute left-1/2 -translate-x-1/2">12 meses</span>
-          <span>24 meses</span>
+          <span className="absolute left-1/3 -translate-x-1/2">12</span>
+          <span className="absolute left-2/3 -translate-x-1/2">24</span>
+          <span>36 meses</span>
         </div>
       </div>
     </figure>
