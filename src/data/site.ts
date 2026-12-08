@@ -168,26 +168,33 @@ export const TYPES = {
     cells: ["Em uma mídia: token ou cartão", "2 anos", "Mais segurança para as suas operações", "Empresas e profissionais que precisam de mais estabilidade e controle"],
   },
   note: "A instalação não muda; o que muda é apenas a forma de aquisição. Os dois servem para pessoas físicas e jurídicas.",
-  threeYears: "E o A3 de 3 anos? Está suspenso por enquanto, por causa da migração da cadeia v5 para a v12 da ICP-Brasil. Quando voltar a ser emitido, ele entra na tabela.",
+  threeYears: "E o A3 de 3 anos? A emissão está suspensa por enquanto, por causa da migração da cadeia v5 para a v12 da ICP-Brasil. O valor já está na tabela de preços; consulte a disponibilidade com a Sabrina.",
 };
 
-/* ───────────────────────── Preços (PDF "Proposta_SB_Company_Tabela_de_Precos", 08/12/2026) ───────────────────────── */
+/* ───────────────────────── Preços (PDF "Proposta_SB_Company_Tabela_de_Precos_final", 08/12/2026, 13:04) ─────────────────────────
+ * O A3 de 3 anos entrou na tabela final, mas a Sabrina disse (áudio de 12:38) que a emissão está suspensa
+ * por causa da migração v5 → v12: por isso a etiqueta "consulte disponibilidade" (note).
+ */
 
-export const PRICES = [
+export type PriceItem = { name: string; detail: string; price: number; note?: string };
+
+export const PRICES: { group: string; items: PriceItem[] }[] = [
   {
     group: "Pessoa física",
     items: [
       { name: "e-CPF A1", detail: "1 ano, em arquivo", price: 130 },
-      { name: "e-CPF A3 sem mídia", detail: "2 anos, para quem já tem token ou cartão", price: 150 },
-      { name: "e-CPF A3 com token", detail: "2 anos, token incluído", price: 400 },
+      { name: "e-CPF A3 sem mídia", detail: "Para quem já tem token ou cartão", price: 250 },
+      { name: "e-CPF A3 com token", detail: "2 anos, token incluído", price: 340 },
+      { name: "e-CPF A3 com token", detail: "3 anos, token incluído", price: 400, note: "Consulte disponibilidade" },
     ],
   },
   {
     group: "Pessoa jurídica",
     items: [
       { name: "e-CNPJ A1", detail: "1 ano, em arquivo", price: 190 },
-      { name: "e-CNPJ A3 sem mídia", detail: "2 anos, para quem já tem token ou cartão", price: 380 },
-      { name: "e-CNPJ A3 com token", detail: "2 anos, token incluído", price: 480 },
+      { name: "e-CNPJ A3 sem mídia", detail: "Para quem já tem token ou cartão", price: 380 },
+      { name: "e-CNPJ A3 com token", detail: "2 anos, token incluído", price: 450 },
+      { name: "e-CNPJ A3 com token", detail: "3 anos, token incluído", price: 490, note: "Consulte disponibilidade" },
     ],
   },
 ];
@@ -348,8 +355,8 @@ export const STEPS = [
 export const FAQ = [
   { q: "Qual a diferença entre e-CPF e e-CNPJ?", a: "O e-CPF é a identidade digital da pessoa física. O e-CNPJ é a identidade digital da empresa e permite fazer operações em nome da pessoa jurídica." },
   { q: "Qual a diferença entre o certificado A1 e o A3?", a: "O A1 fica em um arquivo seguro no seu computador e vale por 1 ano. O A3 fica em uma mídia, token ou cartão, e vale por 2 anos. Os dois servem para pessoas físicas e jurídicas." },
-  { q: "Ainda existe certificado de 3 anos?", a: "Hoje, não. O A3 de 3 anos (token ou cartão) está suspenso por enquanto, por causa da migração da cadeia v5 para a v12, conforme as novas normas da ICP-Brasil. Quando voltar a ser emitido, a Sabrina avisa." },
-  { q: "Quanto custa o certificado digital?", a: "e-CPF A1 por R$ 130 e e-CNPJ A1 por R$ 190. O A3 sem mídia sai por R$ 150 (e-CPF) e R$ 380 (e-CNPJ); com token, R$ 400 e R$ 480. Certificados de médicos, engenheiros e outros profissionais liberais são sob consulta." },
+  { q: "Ainda existe certificado de 3 anos?", a: "Existe, mas a emissão do A3 de 3 anos (token ou cartão) está suspensa por enquanto, por causa da migração da cadeia v5 para a v12, conforme as novas normas da ICP-Brasil. O valor está na tabela de preços; consulte a disponibilidade com a Sabrina." },
+  { q: "Quanto custa o certificado digital?", a: "e-CPF A1 por R$ 130 e e-CNPJ A1 por R$ 190. O A3 sem mídia sai por R$ 250 (e-CPF) e R$ 380 (e-CNPJ). Com token, o A3 de 2 anos custa R$ 340 (e-CPF) e R$ 450 (e-CNPJ); o de 3 anos, R$ 400 e R$ 490, conforme disponibilidade. Certificados de médicos, engenheiros e outros profissionais liberais são sob consulta." },
   { q: "Posso deixar meu certificado com outra pessoa?", a: "Não. O certificado é intransferível: é a sua identidade digital, como um cartão de crédito com a senha. Nas mãos de terceiros, pode trazer problemas para você e para a sua empresa." },
   { q: "Para que serve o certificado digital?", a: "Para assinar documentos com validade jurídica, acessar sistemas do governo, como Receita e e-Social, entregar declarações e fazer outras operações que exigem identificação digital." },
   { q: "O atendimento é presencial ou on-line?", a: `Os dois. O presencial é em Nova Iguaçu (RJ), no Jardim Palmares. Fale com a Sabrina no WhatsApp ${CLINIC.phoneDisplay} e combine a forma que for melhor para você.` },

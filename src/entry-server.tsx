@@ -40,7 +40,7 @@ export function structuredData() {
       addressCountry: "BR",
     },
     hasMap: CLINIC.mapsUrl,
-    priceRange: "R$ 130 a R$ 480",
+    priceRange: "R$ 130 a R$ 490",
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Certificados digitais",
@@ -49,7 +49,7 @@ export function structuredData() {
           "@type": "Offer",
           price: it.price.toFixed(2),
           priceCurrency: "BRL",
-          itemOffered: { "@type": "Service", name: `Certificado digital ${it.name}`, description: it.detail },
+          itemOffered: { "@type": "Service", name: `Certificado digital ${it.name}`, description: it.note ? `${it.detail}. ${it.note}` : it.detail },
         })),
       ),
     },
