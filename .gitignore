@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-server/
+.DS_Store
+Thumbs.db
+*.log
+.claude/settings.local.json
+qa/qa-report.json
+
+
+# Material bruto do cliente (fotos, flyers, vídeos, áudio): fica fora do git
+material-bruto/

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SB Company | Certificado digital e-CPF e e-CNPJ, A1 e A3</title>
+    <meta
+      name="description"
+      content="SB Company Certificado Digital: emissão de e-CPF e e-CNPJ, A1 e A3, com orientação na escolha, suporte e renovação. Agente autorizada há 15 anos, atendimento presencial e on-line. WhatsApp (21) 96408-7799."
+    />
+    <!--
+      PRÉVIA: fora dos buscadores. No go-live, trocar por
+      <meta name="robots" content="index, follow, max-image-preview:large" />
+      e liberar o public/robots.txt (ver README, "Go-live").
+    -->
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#081331" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="canonical" href="%VITE_SITE_URL%" />
+    <link rel="icon" type="image/png" sizes="48x48" href="%BASE_URL%favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="%BASE_URL%favicon-192.png" />
+    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
+    <link rel="preload" as="image" href="%BASE_URL%images/sabrina-retrato-500.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="%BASE_URL%logo-sb-480.webp" />
+
+    <!--
+      Movimento (src/lib/motion.ts). RESPECT_REDUCED_MOTION = false: todo mundo vê o movimento completo,
+      como nos outros sites da casa (muitos PCs com Windows dizem "reduzir movimento" só porque os
+      efeitos de animação do sistema estão desligados). Com true, quem pede menos movimento vê o site parado.
+      Se o JavaScript não rodar em 4 s, a classe sai e tudo aparece.
+    -->
+    <script>
+      (function () {
+        var RESPECT_REDUCED_MOTION = false;
+        var d = document.documentElement;
+        if (RESPECT_REDUCED_MOTION && window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        d.classList.add("motion");
+        setTimeout(function () {
+          if (!window.__sbMotion) d.classList.remove("motion");
+        }, 4000);
+      })();
+    </script>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="SB Company Certificado Digital" />
+    <meta property="og:title" content="SB Company | Certificado digital e-CPF e e-CNPJ" />
+    <meta property="og:description" content="Sua identidade digital com segurança, agilidade e confiabilidade. e-CPF e e-CNPJ, A1 e A3, com orientação, suporte e renovação. Fale com a Sabrina no WhatsApp." />
+    <meta property="og:url" content="%VITE_SITE_URL%" />
+    <meta property="og:image" content="%VITE_SITE_URL%og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo da SB Company Certificado Digital ao lado de uma foto da Sabrina Bastos" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Consent Mode v2 (LGPD): tudo negado até o visitante aceitar no aviso de cookies -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("consent", "default", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "denied",
+        personalization_storage: "denied",
+        functionality_storage: "granted",
+        security_storage: "granted",
+        wait_for_update: 500,
+      });
+      gtag("set", "url_passthrough", true);
+      gtag("set", "ads_data_redaction", true);
+      try {
+        if (localStorage.getItem("sbcompany-consent") === "granted") {
+          gtag("consent", "update", { ad_storage: "granted", ad_user_data: "granted", ad_personalization: "granted", analytics_storage: "granted", personalization_storage: "granted" });
+        }
+      } catch (e) {}
+    </script>
+
+    <!--
+      Google Tag Manager: DESLIGADO enquanto VITE_GTM_ID estiver vazio no .env.
+      Com um ID preenchido, carrega só fora de localhost/github.io (para a prévia não medir visitas),
+      a não ser que a URL traga ?gtm_debug=x (Tag Assistant) ou ?track=1.
+    -->
+    <script>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        if (!/^GTM-[A-Z0-9]+$/.test(i)) return;
+        var preview = /(^localhost$|^127\.|\.github\.io$)/.test(w.location.hostname);
+        var debug = /[?&](gtm_debug|track)=/.test(w.location.search);
+        if (preview && !debug) return;
+        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        var f = d.getElementsByTagName(s)[0], j = d.createElement(s);
+        j.async = true;
+        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, "script", "dataLayer", "%VITE_GTM_ID%");
+    </script>
+
+    <!--structured-data-->
+  </head>
+  <body class="antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
