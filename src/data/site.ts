@@ -223,6 +223,13 @@ export const VIDEOS = [
     duration: "0:50",
     seconds: 50,
   },
+  {
+    id: "corte-3",
+    title: "Pessoa física também precisa de certificado",
+    text: nbh("O médico assina prontuário eletrônico e o advogado entra no processo: os dois usam o e-CPF."),
+    duration: "0:44",
+    seconds: 44,
+  },
 ];
 
 /* ───────────────────────── Onde usar (PDF "Usos Gerais", 3 páginas, enviado pela Sabrina em 08/12) ─────────────────────────

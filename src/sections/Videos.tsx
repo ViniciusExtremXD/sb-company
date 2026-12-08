@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { InstagramLogo, Play } from "@phosphor-icons/react";
-import { CLINIC, VIDEOS, assetUrl, pushEvent } from "../data/site";
+import { CLINIC, VIDEOS, assetUrl, nbh, pushEvent } from "../data/site";
 import { InstagramLink } from "../components/cta";
 import { CONTAINER } from "../components/ui";
 
 /*
  * Cortes do podcast em que a Sabrina participou. O vídeo só carrega quando a pessoa toca (preload="none"
- * e capa em webp), para não pesar a página. No celular, os dois ficam lado a lado numa faixa com rolagem.
+ * e capa em webp), para não pesar a página. No celular, os cortes ficam lado a lado numa faixa com rolagem.
  */
 export function Videos() {
   return (
@@ -17,7 +17,7 @@ export function Videos() {
             A Sabrina explica, em menos de um minuto
           </h2>
           <p data-reveal className="mt-5 max-w-[30rem] text-pretty text-navy-100">
-            Trechos do podcast em que ela fala de vencimento, renovação e segurança do certificado.
+            {nbh("Trechos do podcast em que ela fala de vencimento, segurança do certificado e de quem precisa de e-CPF.")}
           </p>
           {CLINIC.instagramHandle && (
             <div data-reveal className="mt-8">
@@ -29,7 +29,7 @@ export function Videos() {
           )}
         </div>
 
-        <ul className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:max-w-[40rem] sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 lg:col-span-7 lg:max-w-none">
+        <ul className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:max-w-[44rem] sm:grid-cols-3 sm:gap-5 sm:overflow-visible sm:px-0 lg:col-span-7 lg:max-w-none">
           {VIDEOS.map((v, i) => (
             <li key={v.id} data-rise data-delay={i * 0.12} className="w-[72vw] max-w-[300px] shrink-0 snap-start sm:w-auto sm:max-w-none">
               <VideoCard {...v} />
