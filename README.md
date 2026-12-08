@@ -1,7 +1,11 @@
 # SB Company Certificado Digital
 
 Site institucional de página única: e-CPF e e-CNPJ, A1 e A3, orientação, renovação e suporte.
-Responsável: Sabrina Bastos. Prévia: https://viniciusextremxd.github.io/sb-company/
+Responsável: Sabrina Bastos.
+
+- Repositório oficial: https://github.com/sbldigital2017-coder/sb-company (conta da SB Company; ViniciusExtremXD é colaborador)
+- Site: https://sbldigital2017-coder.github.io/sb-company/ até o domínio sbcompanycert.com.br entrar no ar
+- Prévia antiga (conta do Vinícius): https://viniciusextremxd.github.io/sb-company/
 
 ## Stack
 
@@ -13,7 +17,9 @@ O HTML é pré-renderizado no build (`src/entry-server.tsx` + `scripts/prerender
 npm install
 npm run dev          # http://localhost:5183
 npm run build        # dist/ com HTML pré-renderizado
-npm run deploy:gh    # build com base /sb-company/ e publica no branch gh-pages
+npm run deploy:cliente  # publica no GitHub Pages da conta da SB Company (base /sb-company/)
+npm run deploy:dominio  # publica para sbcompanycert.com.br (base /, arquivo CNAME); usar depois do DNS
+npm run deploy:gh       # prévia na conta do Vinícius
 ```
 
 ## Onde fica cada coisa
@@ -48,6 +54,20 @@ Preços: tabela do PDF "Proposta_SB_Company_Tabela_de_Precos" em `PRICES` (`src/
 - Domínio `sbcompanycert.com.br` (aguardando aprovação no Registro.br) e conta do GitHub da empresa.
 
 ## Go-live
+
+Domínio `sbcompanycert.com.br` (Registro.br, titular Sabrina): a edição de DNS só libera depois do pagamento.
+Com o pagamento confirmado, no painel do Registro.br, em DNS > Editar zona:
+
+| Tipo | Nome | Valor |
+| --- | --- | --- |
+| A | (vazio) | 185.199.108.153 |
+| A | (vazio) | 185.199.109.153 |
+| A | (vazio) | 185.199.110.153 |
+| A | (vazio) | 185.199.111.153 |
+| CNAME | www | sbldigital2017-coder.github.io |
+
+Depois: `npm run deploy:dominio`; no GitHub (Settings > Pages) informar o domínio e marcar "Enforce HTTPS"
+quando o certificado sair.
 
 1. `.env`: `VITE_SITE_URL=https://sbcompanycert.com.br/`.
 2. `index.html`: trocar `noindex` por `index, follow, max-image-preview:large`.
