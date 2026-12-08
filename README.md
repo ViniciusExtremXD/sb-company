@@ -66,12 +66,13 @@ Com o pagamento confirmado, no painel do Registro.br, em DNS > Editar zona:
 | A | (vazio) | 185.199.111.153 |
 | CNAME | www | sbldigital2017-coder.github.io |
 
-Depois: `npm run deploy:dominio`; no GitHub (Settings > Pages) informar o domínio e marcar "Enforce HTTPS"
-quando o certificado sair.
+Feito em 08/12/2026: `npm run deploy:dominio`, HTTPS forçado, `www` redireciona para o domínio. O build do domínio sai
+com `index, follow`, `robots.txt` liberado e `sitemap.xml`; as prévias no github.io saem com `noindex`.
 
 1. `.env`: `VITE_SITE_URL=https://sbcompanycert.com.br/`.
 2. `index.html`: trocar `noindex` por `index, follow, max-image-preview:large`.
 3. `public/robots.txt`: liberar (`Allow: /`) e apontar o sitemap.
 4. `public/404.html`: os links usam `/sb-company/`; no domínio próprio, trocar para `/`.
-5. Medição: criar o contêiner do GTM e preencher `VITE_GTM_ID`. Eventos: `lead_click` em todo clique de contato;
-   `generate_lead` (conversão) só em WhatsApp e telefone; `section_view` por seção. Consent Mode v2 já configurado.
+5. Medição: GTM `GTM-NNJKHD5S` (conta 6436254306), GA4 `G-NZK31WLKBB` (propriedade 568328427),
+   Google Ads 666-876-6384. Eventos no dataLayer: `lead_click` em todo clique de contato; `generate_lead`
+   (conversão) só em WhatsApp e telefone; `section_view` por seção; `video_play`. Consent Mode v2 já configurado.

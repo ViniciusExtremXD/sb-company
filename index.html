@@ -8,12 +8,8 @@
       name="description"
       content="SB Company Certificado Digital: emissão de e-CPF e e-CNPJ, A1 e A3, com orientação na escolha, suporte e renovação. Agente autorizada há 15 anos, atendimento presencial em Nova Iguaçu (RJ) e on-line. e-CPF A1 a partir de R$ 130. WhatsApp (21) 96408-7799."
     />
-    <!--
-      PRÉVIA: fora dos buscadores. No go-live, trocar por
-      <meta name="robots" content="index, follow, max-image-preview:large" />
-      e liberar o public/robots.txt (ver README, "Go-live").
-    -->
-    <meta name="robots" content="noindex" />
+    <!-- index no domínio oficial; as prévias no github.io saem com VITE_ROBOTS=noindex (package.json) -->
+    <meta name="robots" content="%VITE_ROBOTS%" />
     <meta name="theme-color" content="#081331" />
     <meta name="format-detection" content="telephone=no" />
     <link rel="canonical" href="%VITE_SITE_URL%" />

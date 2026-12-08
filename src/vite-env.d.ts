@@ -5,6 +5,7 @@ interface ImportMetaEnv {
   readonly VITE_SITE_URL: string;
   /** ID do contêiner do Google Tag Manager. Vazio = medição desligada. */
   readonly VITE_GTM_ID: string;
+  readonly VITE_ROBOTS: string;
 }
 
 interface ImportMeta {
