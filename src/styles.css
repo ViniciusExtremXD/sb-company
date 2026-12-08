@@ -199,6 +199,19 @@ html.motion [data-draw] {
 html.motion [data-scan] {
   clip-path: inset(0% 0% 100% 0%);
 }
+html.motion [data-rise],
+html.motion [data-bars],
+html.motion [data-validity],
+html.motion [data-portrait-person],
+html.motion [data-portrait-arc] {
+  visibility: hidden;
+}
+html.motion [data-portrait-bg] {
+  clip-path: inset(100% 0% 0% 0% round 22px);
+}
+html.motion [data-portrait-sign] {
+  clip-path: inset(-20% 100% -20% 0%);
+}
 
 /* Títulos linha a linha: cada linha numa máscara, com folga para acentos e descendentes. */
 .line-mask {
@@ -458,14 +471,6 @@ html:not(.motion) .step-num {
     #081331;
 }
 
-/* Fio dourado (o arco do logo), usado como sublinhado curto. */
-.gold-rule {
-  display: block;
-  height: 2px;
-  width: 3rem;
-  background: linear-gradient(90deg, #c99a3c, #f0cf7a);
-}
-
 /*
  * Cartão do certificado (e-CPF / e-CNPJ), como nas artes: vidro azul, chip dourado e um brilho que atravessa.
  * Inclina de leve com o cursor (src/lib/motion.ts, certCards()).
@@ -484,8 +489,7 @@ html:not(.motion) .step-num {
   border: 1px solid rgba(140, 195, 255, 0.45);
   box-shadow:
     0 0 0 1px rgba(8, 19, 49, 0.4),
-    0 30px 60px -30px rgba(5, 12, 34, 0.9),
-    0 0 40px -10px rgba(30, 123, 255, 0.55),
+    0 30px 60px -30px rgba(5, 12, 34, 0.75),
     inset 0 1px 0 rgba(255, 255, 255, 0.25);
   transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
   transform-style: preserve-3d;
@@ -535,4 +539,62 @@ html:not(.motion) .step-num {
   border: 0;
   border-left: 1px solid rgba(138, 103, 22, 0.7);
   border-right: 1px solid rgba(138, 103, 22, 0.7);
+}
+
+/*
+ * Credencial do topo: moldura no azul do logo, com a luz vindo do canto de cima. O recorte da Sabrina
+ * passa da borda de cima (clip-path com folga só em cima) e se dissolve embaixo, onde entra a assinatura.
+ */
+.portrait-bg {
+  border-radius: 22px;
+  background:
+    radial-gradient(70% 55% at 72% 18%, rgba(30, 123, 255, 0.5), transparent 70%),
+    radial-gradient(60% 40% at 8% 100%, rgba(201, 154, 60, 0.2), transparent 70%),
+    linear-gradient(165deg, #173373 0%, #0d1d47 55%, #081331 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(140, 195, 255, 0.22),
+    0 50px 90px -50px rgba(0, 0, 0, 0.9);
+}
+.portrait-clip {
+  clip-path: inset(-18% 0% 0% 0% round 22px);
+}
+.portrait-person {
+  height: auto;
+  -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 90%);
+  mask-image: linear-gradient(to bottom, #000 58%, transparent 90%);
+  will-change: transform;
+}
+
+/* Cartão de validade (Renovação): as cores acompanham o estado que o motion.ts escreve em data-state. */
+.validity-card {
+  --state: #4fa3ff;
+  position: relative;
+  border-radius: 18px;
+  padding: 1.6rem;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(79, 163, 255, 0.22), transparent 55%),
+    linear-gradient(140deg, rgba(19, 40, 94, 0.9), rgba(8, 19, 49, 0.9));
+  box-shadow:
+    inset 0 0 0 1px rgba(140, 195, 255, 0.28),
+    0 40px 80px -40px rgba(0, 0, 0, 0.85);
+}
+@media (min-width: 640px) {
+  .validity-card {
+    padding: 2rem 2.2rem;
+  }
+}
+.validity-card[data-state="warn"] {
+  --state: #f0cf7a;
+}
+.validity-card[data-state="expired"] {
+  --state: #ff7a7a;
+}
+.validity-status {
+  color: var(--state);
+  transition: color 0.4s ease;
+}
+.validity-bar {
+  background: var(--state);
+  box-shadow: 0 0 18px var(--state);
+  transition: background-color 0.4s ease, box-shadow 0.4s ease;
 }

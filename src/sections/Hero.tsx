@@ -1,57 +1,78 @@
-import { Check } from "@phosphor-icons/react";
-import { CLINIC } from "../data/site";
+import { CLINIC, assetUrl } from "../data/site";
 import { InstagramLink, PhoneCta, PrimaryCta, WhatsAppLink } from "../components/cta";
-import { CONTAINER, Picture } from "../components/ui";
-
-const FACTS = ["Agente autorizada", `${CLINIC.yearsInMarket} anos no mercado`, "Presencial e on-line"];
+import { CONTAINER } from "../components/ui";
 
 /*
- * Topo no azul-marinho da marca. Entrada (src/lib/motion.ts, hero()): o título sobe linha a linha,
- * a foto da Sabrina abre com a faixa dourada, depois texto, botões e a ficha, em cascata.
- * Título e frase de apoio vêm das artes ("Sua identidade digital com segurança, agilidade e confiabilidade").
+ * Topo no azul-marinho da marca. À direita, a "credencial" da Sabrina: ela recortada do fundo da arte
+ * (sem os circuitos), sobre o azul do logo, com o arco dourado atrás e a assinatura dela embaixo,
+ * como nas artes do Instagram. A cabeça passa da moldura de propósito (profundidade).
+ *
+ * Entrada (src/lib/motion.ts, hero()): título linha a linha; a moldura abre de baixo para cima,
+ * a Sabrina sobe, o arco se desenha e a assinatura é "escrita" da esquerda para a direita.
  */
 export function Hero() {
   return (
-    <section id="topo" className="on-dark sb-night text-white">
-      <div className={`${CONTAINER} grid gap-y-10 pb-12 pt-10 sm:pt-14 lg:min-h-[calc(100svh-12rem)] lg:grid-cols-12 lg:items-center lg:gap-x-12 lg:pb-20 lg:pt-14`}>
+    <section id="topo" className="on-dark sb-night overflow-hidden text-white">
+      <div className={`${CONTAINER} grid gap-y-14 pb-14 pt-10 sm:pt-14 lg:min-h-[calc(100svh-12rem)] lg:grid-cols-12 lg:items-center lg:gap-x-12 lg:pb-20 lg:pt-16`}>
         <div className="lg:col-span-7">
-          <h1 data-hero="title" className="h1 text-balance text-white">
-            Certificado digital e‑CPF e e‑CNPJ, com quem entende do assunto
+          <h1 data-hero="title" className="h1 text-balance text-white lg:max-w-[12ch]">
+            Certificado digital e{"‑"}CPF e e{"‑"}CNPJ, sem erro na escolha
           </h1>
-          <p data-hero="item" className="mt-6 max-w-[34rem] text-pretty text-[1.08rem] text-navy-100 lg:mt-8 lg:text-[1.18rem]">
-            Sua identidade digital com segurança, agilidade e confiabilidade. Emissão rápida, atendimento personalizado, suporte completo e orientação na renovação.
+          <p data-hero="item" className="mt-6 max-w-[33rem] text-pretty text-[1.08rem] leading-relaxed text-navy-100 lg:mt-8 lg:text-[1.16rem]">
+            Você fala direto com a Sabrina: ela confere o que o seu sistema exige, indica o certificado certo, faz a emissão e orienta a renovação. Agente autorizada há {CLINIC.yearsInMarket} anos, com atendimento presencial e on-line.
           </p>
-          <div data-hero="item" className="mt-8 flex flex-wrap items-center gap-3">
+          <div data-hero="item" className="mt-9 flex flex-wrap items-center gap-3">
             <PrimaryCta location="hero" tone="gold">
               Falar com a Sabrina
             </PrimaryCta>
             <PhoneCta location="hero" tone="white" />
           </div>
-          <ul data-hero="item" className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[0.95rem] text-white/90">
-            {FACTS.map((f) => (
-              <li key={f} className="inline-flex items-center gap-2">
-                <Check weight="bold" className="h-4 w-4 text-gold-300" />
-                {f}
-              </li>
-            ))}
-          </ul>
         </div>
 
         <figure className="lg:col-span-5">
-          <Picture
-            name="sabrina-retrato"
-            eager
-            scan="load"
-            parallax={4}
-            sizes="(min-width: 1024px) 440px, 92vw"
-            alt="Sabrina Bastos, responsável pela SB Company Certificado Digital"
-            position="45% 20%"
-            className="mx-auto aspect-[4/3] w-full max-w-[460px] !bg-navy-600 sm:aspect-[4/5] lg:max-w-none"
-          />
-          <figcaption data-hero="item" className="mx-auto mt-3 flex max-w-[460px] items-baseline justify-between gap-4 text-[0.9rem] lg:max-w-none">
-            <span className="font-medium text-white">Sabrina Bastos</span>
-            <span className="text-navy-200">Responsável pela SB Company</span>
-          </figcaption>
+          <div data-portrait className="portrait relative mx-auto aspect-[4/5] w-full max-w-[420px] lg:max-w-[460px]">
+            <div data-portrait-bg aria-hidden className="portrait-bg absolute inset-0" />
+            <svg data-portrait-arc aria-hidden viewBox="0 0 400 500" className="absolute inset-0 h-full w-full" fill="none" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="arc-gold" x1="0" y1="1" x2="1" y2="0">
+                  <stop offset="0" stopColor="#C99A3C" stopOpacity="0" />
+                  <stop offset="0.25" stopColor="#C99A3C" />
+                  <stop offset="0.6" stopColor="#F7E3AE" />
+                  <stop offset="1" stopColor="#E2B65A" stopOpacity="0.85" />
+                </linearGradient>
+              </defs>
+              <path d="M-6 300 C 40 120, 250 40, 404 132" stroke="url(#arc-gold)" strokeWidth="3.5" strokeLinecap="round" />
+              <path d="M-6 340 C 60 170, 260 92, 404 178" stroke="url(#arc-gold)" strokeWidth="1.2" strokeLinecap="round" opacity="0.6" />
+            </svg>
+            <div className="portrait-clip absolute inset-0">
+              <img
+                data-portrait-person
+                src={assetUrl("images/sabrina-recorte-700.webp")}
+                width={700}
+                height={906}
+                alt="Sabrina Bastos, responsável pela SB Company Certificado Digital"
+                loading="eager"
+                decoding="async"
+                {...{ fetchpriority: "high" }}
+                className="portrait-person absolute bottom-0 left-0 w-[112%] max-w-none"
+              />
+            </div>
+            <div className="absolute inset-x-[7%] bottom-[5%]">
+              <img
+                data-portrait-sign
+                src={assetUrl("images/assinatura-sabrina.webp")}
+                width={915}
+                height={232}
+                alt=""
+                aria-hidden
+                decoding="async"
+                className="w-[78%]"
+              />
+              <figcaption data-hero="item" className="mt-1 text-[0.86rem] text-navy-100">
+                Responsável pela SB Company
+              </figcaption>
+            </div>
+          </div>
         </figure>
       </div>
 
@@ -71,7 +92,7 @@ function InfoBand() {
         <div data-hero="cell" className={`${cell} border-t-0`}>
           <dt className="label text-ink-muted">Certificados</dt>
           <dd>
-            <span className={value}>e-CPF e e-CNPJ, A1 e A3</span>
+            <span className={value}>e{"‑"}CPF e e{"‑"}CNPJ, A1 e A3</span>
             <a href="#a1-ou-a3" className={sub}>
               Qual é o melhor para você
             </a>

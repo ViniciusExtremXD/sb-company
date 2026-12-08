@@ -30,6 +30,10 @@ O conteúdo vem das artes do Instagram e dos áudios enviados no grupo "SB Compa
 O logo (`public/logo-sb*.webp`) foi recortado do emblema enviado; ele só funciona em fundo escuro,
 por isso cabeçalho e rodapé são azul-marinho.
 
+A foto do topo (`public/images/sabrina-recorte-700.webp`) é a Sabrina recortada da arte de apresentação
+(fundo de circuitos removido com rembg/u2net_human_seg e franja azul limpa); a assinatura dourada
+(`assinatura-sabrina.webp`) foi extraída da mesma arte. Com fotos originais em alta, refazer os dois.
+
 ## Pendente com a cliente
 
 - Cidade/endereço do atendimento presencial (hoje o site diz só "presencial e on-line"). Preencher `CLINIC.city` e `CLINIC.mapsUrl`.

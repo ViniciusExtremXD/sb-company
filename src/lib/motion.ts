@@ -13,10 +13,15 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
  *   data-reveal                   bloco que sobe e aparece
  *   data-stagger                  os filhos diretos entram em cascata
  *   data-draw="" | "top" | "strong"  fio que se desenha da esquerda para a direita (ver styles.css)
- *   data-scan                     foto revelada por uma varredura, como o braço do densitômetro
+ *   data-portrait*                a credencial do topo (moldura, Sabrina, arco dourado, assinatura)
+ *   data-rise                     cartão que sobe e assenta em perspectiva
+ *   data-bars / data-bar          barras de validade A1/A3 que crescem
+ *   data-validity                 cartão cuja validade acaba conforme a rolagem (Renovação)
+ *   data-cert                     cartão que inclina com o cursor (só mouse)
+ *   data-scan                     foto revelada por uma varredura de luz
  *   data-parallax="4"             foto desliza dentro da moldura (em % da altura)
  *   data-expand                   bloco escuro que abre até as bordas da tela
- *   data-steps / data-step / data-fill   linha do tempo de "Como agendar"
+ *   data-steps / data-step / data-fill   linha do tempo de "Como funciona"
  *   data-magnetic                 botão que acompanha o cursor (só mouse)
  *   data-footer-inner             rodapé que sobe por trás do conteúdo
  *
@@ -126,13 +131,31 @@ function hero() {
   const title = root.querySelector<HTMLElement>('[data-hero="title"]');
   const items = root.querySelectorAll('[data-hero="item"]');
   const cells = root.querySelectorAll('[data-hero="cell"]');
-  const pic = root.querySelector<HTMLElement>('[data-scan="load"]');
+  const bg = root.querySelector("[data-portrait-bg]");
+  const person = root.querySelector<HTMLElement>("[data-portrait-person]");
+  const sign = root.querySelector("[data-portrait-sign]");
+  const arcs = Array.from(root.querySelectorAll<SVGPathElement>("[data-portrait-arc] path"));
+
+  // O arco do logo se desenha: traço do tamanho do caminho, deslocado até sumir.
+  arcs.forEach((p) => {
+    const len = p.getTotalLength();
+    gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
+  });
+  gsap.set("[data-portrait-arc]", { autoAlpha: 1 });
 
   const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
   if (title) tl.add(revealLines(title), 0.05);
-  if (pic) tl.add(scan(pic), 0.12);
-  tl.fromTo(items, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.08 }, 0.45);
-  tl.fromTo(cells, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.07 }, 0.8);
+  if (bg) tl.fromTo(bg, { clipPath: "inset(100% 0% 0% 0% round 22px)" }, { clipPath: "inset(0% 0% 0% 0% round 22px)", duration: 1.15, ease: "power3.inOut" }, 0.1);
+  if (arcs.length) tl.to(arcs, { strokeDashoffset: 0, duration: 1.7, ease: "power2.inOut", stagger: 0.15 }, 0.55);
+  if (person) tl.fromTo(person, { autoAlpha: 0, y: 70, scale: 1.04 }, { autoAlpha: 1, y: 0, scale: 1, duration: 1.5, ease: "power4.out" }, 0.45);
+  if (sign) tl.fromTo(sign, { clipPath: "inset(-20% 100% -20% 0%)" }, { clipPath: "inset(-20% 0% -20% 0%)", duration: 1.6, ease: "power2.inOut" }, 1.05);
+  tl.fromTo(items, { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 1, stagger: 0.1 }, 0.5);
+  tl.fromTo(cells, { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.08 }, 0.9);
+
+  // Na rolagem, a Sabrina sobe um pouco mais devagar que a moldura (profundidade).
+  if (person) {
+    gsap.to(person, { yPercent: -5, ease: "none", scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: true } });
+  }
 }
 
 function reveals() {
@@ -146,8 +169,8 @@ function reveals() {
   gsap.utils.toArray<HTMLElement>('[data-reveal]:not([data-reveal="lines"]):not([data-reveal="chars"])').filter(outsideHero).forEach((el) => {
     gsap.fromTo(
       el,
-      { autoAlpha: 0, y: 26 },
-      { autoAlpha: 1, y: 0, duration: 1, ease: "power3.out", delay: Number(el.dataset.delay || 0), scrollTrigger: { trigger: el, start: "top 90%", once: true } },
+      { autoAlpha: 0, y: 34 },
+      { autoAlpha: 1, y: 0, duration: 1.05, ease: "power3.out", delay: Number(el.dataset.delay || 0), scrollTrigger: { trigger: el, start: "top 90%", once: true } },
     );
   });
 
@@ -169,7 +192,7 @@ function reveals() {
     const children = Array.from(el.children) as HTMLElement[];
     const lines = children.filter((c) => c.hasAttribute("data-draw"));
     const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: "top 86%", once: true } });
-    tl.fromTo(children, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.07 }, 0);
+    tl.fromTo(children, { autoAlpha: 0, y: 28 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: "power3.out", stagger: 0.08 }, 0);
     if (lines.length) tl.fromTo(lines, { "--draw": 0 }, { "--draw": 1, duration: 1.1, ease: "power3.inOut", stagger: 0.07 }, 0);
   });
 
@@ -249,6 +272,72 @@ function sections() {
         else if (a.dataset.active === "true") setActive(null);
       },
     });
+  });
+}
+
+/* Cartões que sobem e assentam em perspectiva (os certificados). */
+function rises() {
+  gsap.utils.toArray<HTMLElement>("[data-rise]").forEach((el) => {
+    gsap.fromTo(
+      el,
+      { autoAlpha: 0, y: 90, rotateX: 28, transformPerspective: 900, transformOrigin: "50% 100%" },
+      {
+        autoAlpha: 1,
+        y: 0,
+        rotateX: 0,
+        duration: 1.4,
+        ease: "power4.out",
+        delay: Number(el.dataset.delay || 0),
+        scrollTrigger: { trigger: el, start: "top 88%", once: true },
+      },
+    );
+  });
+}
+
+/* A1 ou A3: as barras de validade crescem da esquerda, uma depois da outra; os textos entram em seguida. */
+function bars() {
+  gsap.utils.toArray<HTMLElement>("[data-bars]").forEach((chart) => {
+    const rows = chart.querySelectorAll("[data-bar]");
+    const labels = chart.querySelectorAll("[data-bar-label]");
+    const tl = gsap.timeline({ scrollTrigger: { trigger: chart, start: "top 82%", once: true } });
+    tl.fromTo(chart, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: "power3.out" }, 0)
+      .fromTo(rows, { scaleX: 0 }, { scaleX: 1, duration: 1.3, ease: "power4.inOut", stagger: 0.22 }, 0.2)
+      .fromTo(labels, { autoAlpha: 0, x: -10 }, { autoAlpha: 1, x: 0, duration: 0.6, ease: "power2.out", stagger: 0.1 }, 0.95);
+  });
+}
+
+/*
+ * Renovação: conforme a rolagem, a validade do cartão acaba. 12 meses → menos de 30 dias → vencido.
+ * O estado (data-state) troca as cores pelo CSS; o texto troca só quando muda.
+ */
+function validity() {
+  gsap.utils.toArray<HTMLElement>("[data-validity]").forEach((card) => {
+    const bar = card.querySelector<HTMLElement>("[data-validity-bar]");
+    const status = card.querySelector<HTMLElement>("[data-validity-status]");
+    if (!bar || !status) return;
+    gsap.fromTo(card, { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: card, start: "top 88%", once: true } });
+    let last = "";
+    const render = (p: number) => {
+      const left = 12 * (1 - p);
+      let state = "ok";
+      let text: string;
+      if (left > 1) text = `Válido: faltam ${Math.ceil(left)} meses`;
+      else if (left > 0.04) {
+        state = "warn";
+        text = "Atenção: vence em menos de 30 dias";
+      } else {
+        state = "expired";
+        text = "Vencido: sem assinatura e sem acesso aos sistemas";
+      }
+      gsap.set(bar, { scaleX: Math.max(0, 1 - p) });
+      if (text !== last) {
+        last = text;
+        card.dataset.state = state;
+        status.textContent = text;
+      }
+    };
+    render(0);
+    ScrollTrigger.create({ trigger: card, start: "top 70%", end: "bottom 15%", scrub: 0.5, onUpdate: (self) => render(self.progress) });
   });
 }
 
@@ -342,6 +431,9 @@ export function initMotion(): () => void {
     ctx.add(() => {
       hero();
       certCards(mm);
+      rises();
+      bars();
+      validity();
       reveals();
       sections();
     });

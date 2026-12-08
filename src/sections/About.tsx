@@ -23,7 +23,7 @@ export function About() {
 
         <div className="lg:col-span-7 lg:pt-4">
           <h2 data-reveal="lines" className="h2 text-balance text-navy-500">
-            Você fala direto com a Sabrina, do começo ao fim
+            {CLINIC.yearsInMarket} anos ajudando a escolher o certificado certo
           </h2>
           <p data-reveal className="mt-5 max-w-[38rem] text-pretty text-ink-muted">
             A SB Company é agente autorizada de certificação digital há {CLINIC.yearsInMarket} anos. A {CLINIC.owner} atende pessoalmente: entende para que você precisa do certificado, indica o tipo certo e acompanha a emissão, o suporte e a renovação.
