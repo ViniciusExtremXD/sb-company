@@ -64,7 +64,7 @@ export function Header() {
         <div className={`${CONTAINER} flex min-h-[40px] items-center justify-between gap-6`}>
           <span className="inline-flex items-center gap-2 text-white/85">
             <ShieldCheck weight="fill" className="h-4 w-4 text-gold-300" />
-            Agente autorizada há {CLINIC.yearsInMarket} anos. Atendimento presencial e on-line
+            Agente autorizada há {CLINIC.yearsInMarket} anos. Presencial em Nova Iguaçu (RJ) e on-line
           </span>
           <div className="flex items-center gap-7">
             {CLINIC.instagramHandle && (
@@ -137,7 +137,7 @@ export function Header() {
             ))}
           </ul>
           <div data-menu-item className={`${CONTAINER} mt-auto grid w-full gap-3 pb-8 pt-8`}>
-            <p className="text-[0.95rem] text-navy-100">Certificado digital e‑CPF e e‑CNPJ. Atendimento presencial e on-line.</p>
+            <p className="text-[0.95rem] text-navy-100">Certificado digital e‑CPF e e‑CNPJ. Presencial em Nova Iguaçu (RJ) e on-line.</p>
             <WhatsAppLink location="menu_mobile" onClick={() => setOpen(false)} className="btn bg-gold-400 text-navy-700">
               <WhatsappLogo weight="fill" className="h-5 w-5" /> Falar no WhatsApp
             </WhatsAppLink>

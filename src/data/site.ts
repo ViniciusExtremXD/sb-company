@@ -2,6 +2,8 @@
  * Conteúdo do site. Fonte: material do grupo "SB Company - SITE" (WhatsApp, 07 e 08/12/2026):
  * as artes do Instagram da SB Company (textos sobre e-CPF, e-CNPJ, A1 e A3, validade, orientação,
  * os 3 pontos antes de contratar e o erro na nota eletrônica) e os áudios do Gabriel e da Sabrina.
+ * 08/12, 11:51–12:01: foto no estúdio, cortes do podcast, endereço, e-mail, tabela de preços (PDF)
+ * e a parceria com contadores (áudio do Gabriel).
  * O que ainda falta confirmar está no README ("Pendente com a cliente").
  */
 
@@ -16,14 +18,20 @@ export const CLINIC = {
   phoneDisplay: "(21) 96408-7799",
   phoneTel: "tel:+5521964087799",
   whatsappNumber: "5521964087799",
-  /* Vazio = não aparece. A confirmar com a cliente qual e-mail divulgar. */
-  email: "",
+  email: "sbldigital2017@gmail.com",
   instagramHandle: "sabrinabastos.sbcompany",
   /* "Agente autorizada, 15 anos no mercado" (arte "Comprou o certificado errado?"). */
   yearsInMarket: 15,
-  /* Cidade e endereço do atendimento presencial: a confirmar. Vazio = o site fala só em "presencial e on-line". */
-  city: "",
-  mapsUrl: "",
+  /* Atendimento presencial (mensagem da Sabrina no grupo, 08/12). */
+  city: "Nova Iguaçu",
+  address: {
+    street: "Rua Américo de Jesus, 29",
+    district: "Jardim Palmares",
+    city: "Nova Iguaçu",
+    state: "RJ",
+    cep: "26271-132",
+  },
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Rua Américo de Jesus, 29, Jardim Palmares, Nova Iguaçu - RJ, 26271-132"),
 };
 
 /* Em texto corrido, o telefone não quebra no meio. O JSON-LD usa o texto original. */
@@ -67,6 +75,8 @@ export function photo(name: Photo) {
 export const DEFAULT_WA_MESSAGE = "Olá, Sabrina! Vim pelo site da SB Company e quero emitir meu certificado digital.";
 export const QUESTION_WA_MESSAGE = "Olá, Sabrina! Vim pelo site da SB Company e tenho uma dúvida sobre certificado digital.";
 export const RENEW_WA_MESSAGE = "Olá, Sabrina! Vim pelo site da SB Company e quero renovar meu certificado digital.";
+export const PARTNER_WA_MESSAGE = "Olá, Sabrina! Vim pelo site da SB Company. Sou contador(a) e quero ser parceiro(a).";
+export const PRICE_WA_MESSAGE = "Olá, Sabrina! Vim pelo site da SB Company e quero emitir um certificado da tabela de preços.";
 export const SUPPORT_WA_MESSAGE = "Olá, Sabrina! Vim pelo site da SB Company e preciso de suporte com meu certificado digital.";
 
 export function buildWhatsAppUrl(message: string = DEFAULT_WA_MESSAGE): string {
@@ -114,8 +124,9 @@ export function trackLead(channel: LeadChannel, location: string) {
 export const NAV_LINKS = [
   { href: "#certificados", label: "Certificados" },
   { href: "#a1-ou-a3", label: "A1 ou A3" },
-  { href: "#antes-de-contratar", label: "Antes de contratar" },
+  { href: "#precos", label: "Preços" },
   { href: "#renovacao", label: "Renovação" },
+  { href: "#videos", label: "Vídeos" },
   { href: "#sabrina", label: "Quem atende" },
   { href: "#duvidas", label: "Dúvidas" },
   { href: "#contato", label: "Contato" },
@@ -160,6 +171,53 @@ export const TYPES = {
   threeYears: "E o certificado de 3 anos? Não está mais disponível. A mudança vem da migração da cadeia v5 para a v12, conforme as novas normas da ICP-Brasil.",
 };
 
+/* ───────────────────────── Preços (PDF "Proposta_SB_Company_Tabela_de_Precos", 08/12/2026) ───────────────────────── */
+
+export const PRICES = [
+  {
+    group: "Pessoa física",
+    items: [
+      { name: "e-CPF A1", detail: "1 ano, em arquivo", price: 130 },
+      { name: "e-CPF A3 sem mídia", detail: "2 anos, para quem já tem token ou cartão", price: 150 },
+      { name: "e-CPF A3 com token", detail: "2 anos, token incluído", price: 400 },
+    ],
+  },
+  {
+    group: "Pessoa jurídica",
+    items: [
+      { name: "e-CNPJ A1", detail: "1 ano, em arquivo", price: 190 },
+      { name: "e-CNPJ A3 sem mídia", detail: "2 anos, para quem já tem token ou cartão", price: 380 },
+      { name: "e-CNPJ A3 com token", detail: "2 anos, token incluído", price: 480 },
+    ],
+  },
+];
+
+/* Áudio da Sabrina: os demais (e-CPF de médico, engenheiro e outros profissionais liberais) são sob consulta. */
+export const PRICES_NOTE = "Demais certificados, como os de médicos, engenheiros e outros profissionais liberais: sob consulta.";
+
+export function brl(value: number): string {
+  return `R$\u00A0${value.toLocaleString("pt-BR")}`;
+}
+
+/* ───────────────────────── Vídeos (cortes do podcast enviados no grupo) ───────────────────────── */
+
+export const VIDEOS = [
+  {
+    id: "corte-1",
+    title: "Certificado vencido e nota para emitir hoje",
+    text: "Por que a Sabrina avisa os clientes cerca de um mês antes do vencimento.",
+    duration: "0:40",
+    seconds: 40,
+  },
+  {
+    id: "corte-2",
+    title: "Por que o certificado é intransferível",
+    text: "É a sua identidade digital: como um cartão de crédito com a senha. Não fica na mão de terceiros.",
+    duration: "0:50",
+    seconds: 50,
+  },
+];
+
 /* ───────────────────────── Antes de contratar (artes "Comprou o certificado errado?" e "O erro que você deve evitar") ───────────────────────── */
 
 export const CHECKLIST = [
@@ -189,7 +247,7 @@ export const VALID_BENEFITS = [
 export const SERVICE = [
   { title: "Orientação na escolha", text: "Ajuda para escolher o certificado ideal para o seu caso." },
   { title: "Atendimento personalizado", text: "Você fala direto com a Sabrina, do começo ao fim." },
-  { title: "Presencial e on-line", text: "Atendimento do jeito que for melhor para você." },
+  { title: "Presencial e on-line", text: "Em Nova Iguaçu (RJ) ou on-line, do jeito que for melhor para você." },
   { title: "Suporte completo", text: "Emissão, renovação e ajuda quando o certificado der problema." },
 ];
 
@@ -208,8 +266,11 @@ export const FAQ = [
   { q: "Qual a diferença entre e-CPF e e-CNPJ?", a: "O e-CPF é a identidade digital da pessoa física. O e-CNPJ é a identidade digital da empresa e permite fazer operações em nome da pessoa jurídica." },
   { q: "Qual a diferença entre o certificado A1 e o A3?", a: "O A1 fica em um arquivo seguro no seu computador e vale por 1 ano. O A3 fica em uma mídia, token ou cartão, e vale por 2 anos. Os dois servem para pessoas físicas e jurídicas." },
   { q: "Ainda existe certificado de 3 anos?", a: "Não. O certificado de 3 anos não está mais disponível, por causa da migração da cadeia v5 para a v12, conforme as novas normas da ICP-Brasil." },
+  { q: "Quanto custa o certificado digital?", a: "e-CPF A1 por R$ 130 e e-CNPJ A1 por R$ 190. O A3 sem mídia sai por R$ 150 (e-CPF) e R$ 380 (e-CNPJ); com token, R$ 400 e R$ 480. Certificados de médicos, engenheiros e outros profissionais liberais são sob consulta." },
+  { q: "Posso deixar meu certificado com outra pessoa?", a: "Não. O certificado é intransferível: é a sua identidade digital, como um cartão de crédito com a senha. Nas mãos de terceiros, pode trazer problemas para você e para a sua empresa." },
   { q: "Para que serve o certificado digital?", a: "Para assinar documentos com validade jurídica, acessar sistemas do governo, como Receita e e-Social, entregar declarações e fazer outras operações que exigem identificação digital." },
-  { q: "O atendimento é presencial ou on-line?", a: `Os dois. Fale com a Sabrina no WhatsApp ${CLINIC.phoneDisplay} e combine a forma que for melhor para você.` },
+  { q: "O atendimento é presencial ou on-line?", a: `Os dois. O presencial é em Nova Iguaçu (RJ), no Jardim Palmares. Fale com a Sabrina no WhatsApp ${CLINIC.phoneDisplay} e combine a forma que for melhor para você.` },
   { q: "Meu certificado deu erro no sistema de nota eletrônica. E agora?", a: "Nem sempre o problema é o certificado. Chame no WhatsApp que a Sabrina ajuda a descobrir a causa e resolver." },
-  { q: "Quando devo renovar?", a: "Antes do vencimento. Renovar com antecedência evita bloqueios, multas e interrupções no seu negócio." },
+  { q: "Quando devo renovar?", a: "Antes do vencimento. A Sabrina avisa os clientes cerca de um mês antes, e renovar com antecedência evita bloqueios, multas e interrupções no seu negócio." },
+  { q: "Sou contador. Posso indicar meus clientes?", a: "Pode. A SB Company tem parceria com contadores: você indica os clientes para emitir ou renovar o certificado e recebe comissão. Chame a Sabrina no WhatsApp para combinar." },
 ];

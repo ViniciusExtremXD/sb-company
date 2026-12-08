@@ -17,7 +17,7 @@ export function Renewal() {
             Mantenha seu certificado digital em dia
           </h2>
           <p data-reveal className="mt-5 max-w-[28rem] text-pretty text-navy-100">
-            Vencido, o certificado não assina documentos nem entra nos sistemas que exigem identificação digital. Renove antes do vencimento e evite bloqueios, multas e interrupções no seu negócio.
+            Vencido, o certificado não assina documentos nem entra nos sistemas que exigem identificação digital. Quem é cliente da SB Company recebe um aviso da Sabrina cerca de um mês antes do vencimento.
           </p>
           <div data-reveal className="mt-8">
             <PrimaryCta location="renovacao" tone="gold" message={RENEW_WA_MESSAGE}>

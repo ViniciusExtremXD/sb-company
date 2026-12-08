@@ -1,5 +1,5 @@
 import { CLINIC, NAV_LINKS, assetUrl } from "../data/site";
-import { EmailLink, InstagramLink, PhoneLink, PrimaryCta, WhatsAppLink } from "../components/cta";
+import { EmailLink, InstagramLink, MapsLink, PhoneLink, PrimaryCta, WhatsAppLink } from "../components/cta";
 import { Logo } from "../components/brand";
 import { CONTAINER } from "../components/ui";
 
@@ -39,7 +39,7 @@ export function Footer() {
           <div className="md:col-span-5">
             <Logo className="h-auto w-[180px]" />
             <p className="mt-6 max-w-[24rem] text-navy-100">
-              Certificado digital e‑CPF e e‑CNPJ, A1 e A3, com orientação na escolha, emissão, suporte e renovação. Atendimento presencial e on-line.
+              Certificado digital e‑CPF e e‑CNPJ, A1 e A3, com orientação na escolha, emissão, suporte e renovação. Atendimento presencial em Nova Iguaçu (RJ) e on-line.
             </p>
           </div>
 
@@ -83,6 +83,11 @@ export function Footer() {
                   </InstagramLink>
                 </li>
               )}
+              <li>
+                <MapsLink location="rodape" className={`${item} leading-snug`}>
+                  {CLINIC.address.street}, {CLINIC.address.district}, {CLINIC.address.city} ({CLINIC.address.state})
+                </MapsLink>
+              </li>
               <li className="py-2 leading-relaxed text-navy-200">
                 Responsável: {CLINIC.owner}
                 <br />

@@ -1,7 +1,7 @@
 import React from "react";
 import { renderToString } from "react-dom/server";
 import App from "./App";
-import { CERTIFICATES, CLINIC, FAQ } from "./data/site";
+import { CLINIC, FAQ, PRICES, VIDEOS } from "./data/site";
 
 /* Só no build: scripts/prerender.mjs injeta este HTML e o JSON-LD em dist/index.html. */
 
@@ -30,12 +30,27 @@ export function structuredData() {
     telephone: "+55-21-96408-7799",
     ...(CLINIC.email ? { email: CLINIC.email } : {}),
     founder: { "@type": "Person", name: CLINIC.owner },
-    areaServed: { "@type": "Country", name: "Brasil" },
+    areaServed: [{ "@type": "City", name: "Nova Iguaçu" }, { "@type": "Country", name: "Brasil" }],
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: CLINIC.address.street,
+      addressLocality: CLINIC.address.city,
+      addressRegion: CLINIC.address.state,
+      postalCode: CLINIC.address.cep,
+      addressCountry: "BR",
+    },
+    hasMap: CLINIC.mapsUrl,
+    priceRange: "R$ 130 a R$ 480",
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Certificados digitais",
-      itemListElement: CERTIFICATES.flatMap((c) =>
-        ["A1", "A3"].map((t) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: `Certificado digital ${c.name} ${t}` } })),
+      itemListElement: PRICES.flatMap((g) =>
+        g.items.map((it) => ({
+          "@type": "Offer",
+          price: it.price.toFixed(2),
+          priceCurrency: "BRL",
+          itemOffered: { "@type": "Service", name: `Certificado digital ${it.name}`, description: it.detail },
+        })),
       ),
     },
     contactPoint: [{ "@type": "ContactPoint", telephone: "+55-21-96408-7799", contactType: "customer service", availableLanguage: "Portuguese" }],
@@ -50,5 +65,17 @@ export function structuredData() {
 
   const website = { "@context": "https://schema.org", "@type": "WebSite", name: CLINIC.fullName, url: SITE, inLanguage: "pt-BR", publisher: { "@id": `${SITE}#empresa` } };
 
-  return [business, faq, website];
+  const videos = VIDEOS.map((v) => ({
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: v.title,
+    description: v.text,
+    thumbnailUrl: `${SITE}videos/${v.id}.webp`,
+    contentUrl: `${SITE}videos/${v.id}.mp4`,
+    uploadDate: "2026-12-08",
+    duration: `PT${v.seconds}S`,
+    inLanguage: "pt-BR",
+  }));
+
+  return [business, faq, website, ...videos];
 }
