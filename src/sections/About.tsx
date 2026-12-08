@@ -1,10 +1,11 @@
-import { CLINIC, SERVICE, SUPPORT_WA_MESSAGE } from "../data/site";
+import { CLINIC, MISSION, SERVICE, SUPPORT_WA_MESSAGE, VALUES, VISION } from "../data/site";
 import { PrimaryCta, TextLink } from "../components/cta";
 import { CONTAINER, Picture } from "../components/ui";
 
 /*
  * Quem atende: a Sabrina e o que a orientação inclui (arte "Onde entra a orientação?").
- * Fecha com o caso de suporte do erro na nota eletrônica (arte "Seu certificado deu erro?").
+ * Fecha com o caso de suporte do erro na nota eletrônica (arte "Seu certificado deu erro?")
+ * e, em largura total, missão, visão e valores da empresa.
  */
 export function About() {
   return (
@@ -50,6 +51,30 @@ export function About() {
               </PrimaryCta>
               <TextLink href="#duvidas">Ver as dúvidas frequentes</TextLink>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <div className={`${CONTAINER} mt-14 lg:mt-20`}>
+        <div data-stagger data-draw className="grid lg:grid-cols-12 lg:gap-x-12">
+          <div data-draw="top" className="py-6 lg:col-span-4">
+            <h3 className="text-[1.08rem] font-medium text-navy-500">Missão</h3>
+            <p className="mt-2 max-w-[34rem] text-pretty text-[0.96rem] text-ink-muted">{MISSION}</p>
+          </div>
+          <div data-draw="top" className="py-6 lg:col-span-4">
+            <h3 className="text-[1.08rem] font-medium text-navy-500">Visão</h3>
+            <p className="mt-2 max-w-[34rem] text-pretty text-[0.96rem] text-ink-muted">{VISION}</p>
+          </div>
+          <div data-draw="top" className="py-6 lg:col-span-4">
+            <h3 className="text-[1.08rem] font-medium text-navy-500">Valores</h3>
+            <ul className="mt-2 grid gap-y-1.5 text-[0.96rem] text-ink-muted sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-1">
+              {VALUES.map((v) => (
+                <li key={v} className="flex gap-2.5">
+                  <span aria-hidden="true" className="mt-[0.62em] size-1.5 shrink-0 rounded-full bg-gold-500" />
+                  {v}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

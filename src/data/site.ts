@@ -341,6 +341,23 @@ export const SERVICE = [
   { title: "Suporte completo", text: "Emissão, renovação e ajuda quando o certificado der problema." },
 ];
 
+/* ───────────────────────── Missão, visão e valores (texto da Sabrina, 08/12/2026) ───────────────────────── */
+
+export const MISSION =
+  "Oferecer soluções em Certificação Digital com segurança, agilidade e excelência, simplificando processos e proporcionando confiança e praticidade para pessoas e empresas em sua jornada digital.";
+
+export const VISION =
+  "Ser referência em soluções de Certificação Digital, reconhecida pela confiança, qualidade no atendimento e compromisso com a transformação digital.";
+
+export const VALUES = [
+  "Ética e transparência",
+  "Segurança e confiabilidade",
+  "Compromisso com o cliente",
+  "Excelência no atendimento",
+  "Agilidade e inovação",
+  "Responsabilidade profissional",
+];
+
 /* ───────────────────────── Como funciona ───────────────────────── */
 
 export const STEPS = [
