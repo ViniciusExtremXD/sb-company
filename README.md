@@ -30,17 +30,21 @@ O conteúdo vem das artes do Instagram e dos áudios enviados no grupo "SB Compa
 O logo (`public/logo-sb*.webp`) foi recortado do emblema enviado; ele só funciona em fundo escuro,
 por isso cabeçalho e rodapé são azul-marinho.
 
-A foto do topo (`public/images/sabrina-recorte-700.webp`) é a Sabrina recortada da arte de apresentação
-(fundo de circuitos removido com rembg/u2net_human_seg e franja azul limpa); a assinatura dourada
-(`assinatura-sabrina.webp`) foi extraída da mesma arte. Com fotos originais em alta, refazer os dois.
+A foto do topo (`public/images/sabrina-recorte-700.webp`) é a Sabrina recortada da foto real do estúdio
+(enviada no grupo em 08/12; fundo removido com rembg/u2net_human_seg e franja roxa limpa). A assinatura
+dourada (`assinatura-sabrina.webp`) foi extraída da arte de apresentação. Com fotos em alta, refazer o recorte.
+
+Vídeos: `public/videos/corte-*.mp4` (cortes do podcast, recomprimidos em H.264 CRF 27, ~2,5 MB cada) e
+capas `corte-*.webp`. Só carregam quando a pessoa toca no vídeo (evento `video_play`). O terceiro corte
+enviado era o mesmo arquivo do segundo.
+
+Preços: tabela do PDF "Proposta_SB_Company_Tabela_de_Precos" em `PRICES` (`src/data/site.ts`).
 
 ## Pendente com a cliente
 
-- Cidade/endereço do atendimento presencial (hoje o site diz só "presencial e on-line"). Preencher `CLINIC.city` e `CLINIC.mapsUrl`.
-- E-mail de contato (`CLINIC.email`; vazio = não aparece).
-- Preços, se forem divulgados.
-- Cortes do podcast (1 ou 2 vídeos curtos) para uma seção de vídeo.
-- Fotos originais em alta da Sabrina (as atuais foram recortadas das artes).
+- Confirmar o e-CPF A3 com token (R$ 400): a diferença para o sem mídia é R$ 250, contra R$ 100 no e-CNPJ.
+- Instagram da empresa: se criarem um perfil novo, trocar só `CLINIC.instagramHandle` (todos os botões leem dali).
+- Fotos originais em alta da Sabrina.
 - Domínio `sbcompanycert.com.br` (aguardando aprovação no Registro.br) e conta do GitHub da empresa.
 
 ## Go-live

@@ -19,7 +19,7 @@ export function Hero() {
             Certificado digital e{"‑"}CPF e e{"‑"}CNPJ, sem erro na escolha
           </h1>
           <p data-hero="item" className="mt-6 max-w-[33rem] text-pretty text-[1.08rem] leading-relaxed text-navy-100 lg:mt-8 lg:text-[1.16rem]">
-            Você fala direto com a Sabrina: ela confere o que o seu sistema exige, indica o certificado certo, faz a emissão e orienta a renovação. Agente autorizada há {CLINIC.yearsInMarket} anos, com atendimento presencial e on-line.
+            Você fala direto com a Sabrina: ela confere o que o seu sistema exige, indica o certificado certo, faz a emissão e orienta a renovação. Agente autorizada há {CLINIC.yearsInMarket} anos, com atendimento presencial em Nova Iguaçu (RJ) e on-line.
           </p>
           <div data-hero="item" className="mt-9 flex flex-wrap items-center gap-3">
             <PrimaryCta location="hero" tone="gold">
@@ -49,12 +49,12 @@ export function Hero() {
                 data-portrait-person
                 src={assetUrl("images/sabrina-recorte-700.webp")}
                 width={700}
-                height={906}
+                height={903}
                 alt="Sabrina Bastos, responsável pela SB Company Certificado Digital"
                 loading="eager"
                 decoding="async"
                 {...{ fetchpriority: "high" }}
-                className="portrait-person absolute bottom-0 left-0 w-[112%] max-w-none"
+                className="portrait-person absolute bottom-0 left-[-4%] w-[108%] max-w-none"
               />
             </div>
             <div className="absolute inset-x-[7%] bottom-[5%]">
@@ -92,17 +92,19 @@ function InfoBand() {
         <div data-hero="cell" className={`${cell} border-t-0`}>
           <dt className="label text-ink-muted">Certificados</dt>
           <dd>
-            <span className={value}>e{"‑"}CPF e e{"‑"}CNPJ, A1 e A3</span>
-            <a href="#a1-ou-a3" className={sub}>
-              Qual é o melhor para você
+            <span className={value}>e‑CPF a partir de R$&nbsp;130</span>
+            <a href="#precos" className={sub}>
+              Ver tabela de preços
             </a>
           </dd>
         </div>
         <div data-hero="cell" className={cell}>
           <dt className="label text-ink-muted">Atendimento</dt>
           <dd>
-            <span className={value}>Presencial e on-line</span>
-            <span className="mt-1 block text-[0.88rem] text-ink-muted">Direto com a Sabrina</span>
+            <span className={value}>Nova Iguaçu (RJ) e on-line</span>
+            <a href="#contato" className={sub}>
+              Endereço e mapa
+            </a>
           </dd>
         </div>
         <div data-hero="cell" className={`${cell} !col-span-1`}>

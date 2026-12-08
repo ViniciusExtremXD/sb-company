@@ -8,7 +8,7 @@ import { SECTION_GRID, SectionHead } from "../components/ui";
  */
 export function Checklist() {
   return (
-    <section id="antes-de-contratar" className="bg-white py-16 sm:py-20 lg:py-28">
+    <section id="antes-de-contratar" className="border-t border-rule bg-paper py-16 sm:py-20 lg:py-28">
       <div className={SECTION_GRID}>
         <SectionHead title="Antes de contratar, confira 3 pontos">
           <p>Comprar o certificado errado é mais comum do que parece. Por isso a orientação faz toda a diferença.</p>
@@ -27,7 +27,7 @@ export function Checklist() {
             ))}
           </ol>
 
-          <div data-reveal className="rounded-[8px] bg-paper p-6 sm:p-8">
+          <div data-reveal className="rounded-[8px] bg-white p-6 sm:p-8">
             <h3 className="text-[1.08rem] font-medium text-navy-500">O erro que você deve evitar</h3>
             <ul className="mt-4 grid gap-3">
               {MISTAKES.map((m) => (
