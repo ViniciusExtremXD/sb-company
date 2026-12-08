@@ -7,6 +7,7 @@ import { Certificates } from "./sections/Certificates";
 import { Types } from "./sections/Types";
 import { Checklist } from "./sections/Checklist";
 import { Prices } from "./sections/Prices";
+import { Uses } from "./sections/Uses";
 import { Videos } from "./sections/Videos";
 import { Partners } from "./sections/Partners";
 import { Renewal } from "./sections/Renewal";
@@ -46,6 +47,7 @@ export default function App() {
       <main>
         <Hero />
         <Certificates />
+        <Uses />
         <Types />
         <Prices />
         <Checklist />

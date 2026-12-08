@@ -10,7 +10,7 @@ export function Types() {
   const [tab, setTab] = useState<"a1" | "a3">("a1");
   const cols = [TYPES.a1, TYPES.a3];
   return (
-    <section id="a1-ou-a3" className="border-t border-rule bg-paper py-16 sm:py-20 lg:py-28">
+    <section id="a1-ou-a3" className="border-t border-rule bg-white py-16 sm:py-20 lg:py-28">
       <div className={SECTION_GRID}>
         <SectionHead title="A1 ou A3: qual é o melhor para você?">
           <p>{TYPES.note}</p>
@@ -50,7 +50,7 @@ export function Types() {
           </div>
 
           {/* Desktop: tabela */}
-          <table data-reveal className="mt-6 hidden w-full border-collapse overflow-hidden rounded-[8px] bg-white text-left md:table">
+          <table data-reveal className="mt-6 hidden w-full border-collapse overflow-hidden rounded-[8px] bg-white text-left shadow-[inset_0_0_0_1px_#D6DCE8] md:table">
             <caption className="sr-only">Comparação entre os certificados A1 e A3</caption>
             <thead>
               <tr className="border-b border-rule">
@@ -105,7 +105,7 @@ function ValidityChart() {
     { name: "A3", value: "3 anos", detail: "Token ou cartão. Suspenso por enquanto (migração da cadeia v5 para v12)", width: "100%", bar: "border border-dashed border-gold-500 bg-gold-200/40 text-gold-700", suspended: true },
   ];
   return (
-    <figure data-bars className="rounded-[8px] bg-white p-5 sm:p-7">
+    <figure data-bars className="rounded-[8px] border border-rule bg-white p-5 sm:p-7">
       <figcaption className="text-[0.92rem] text-ink-muted">Validade de cada tipo</figcaption>
       <div className="mt-5 grid grid-cols-[2.6rem_1fr] gap-x-4 gap-y-4 sm:grid-cols-[3.2rem_1fr]">
         {rows.map((r) => (

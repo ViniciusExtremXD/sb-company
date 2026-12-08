@@ -91,7 +91,7 @@ export function Footer() {
               <li className="py-2 leading-relaxed text-navy-200">
                 Responsável: {CLINIC.owner}
                 <br />
-                Agente autorizada, {CLINIC.yearsInMarket} anos no mercado
+                Há {CLINIC.yearsInMarket} anos no mercado de certificado digital e vendas. A primeira na Baixada Fluminense!
               </li>
             </ul>
           </div>
