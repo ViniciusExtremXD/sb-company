@@ -23,10 +23,11 @@ export function Prices() {
                 </h3>
                 <ul data-stagger data-draw="strong" className="mt-3">
                   {g.items.map((it) => (
-                    <li key={it.name} data-draw="" className="flex items-baseline justify-between gap-5 py-4">
+                    <li key={`${it.name}-${it.detail}`} data-draw="" className="flex items-baseline justify-between gap-5 py-4">
                       <span className="min-w-0">
                         <span className="block font-label text-[1.25rem] font-semibold leading-tight text-navy-500">{nbh(it.name)}</span>
                         <span className="mt-0.5 block text-[0.9rem] text-ink-muted">{it.detail}</span>
+                        {it.note && <span className="mt-1.5 inline-block rounded-[4px] bg-gold-200/60 px-1.5 py-0.5 text-[0.78rem] font-medium text-gold-700">{it.note}</span>}
                       </span>
                       <span className="nums shrink-0 font-label text-[1.6rem] font-semibold leading-none text-navy-500">{brl(it.price)}</span>
                     </li>
