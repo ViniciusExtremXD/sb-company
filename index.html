@@ -17,7 +17,6 @@
     <link rel="icon" type="image/png" sizes="192x192" href="%BASE_URL%favicon-192.png" />
     <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
     <link rel="preload" as="image" href="%BASE_URL%images/sabrina-recorte-700.webp" fetchpriority="high" />
-    <link rel="preload" as="image" href="%BASE_URL%logo-sb-480.webp" />
 
     <!--
       Movimento (src/lib/motion.ts). RESPECT_REDUCED_MOTION = false: todo mundo vê o movimento completo,
@@ -81,6 +80,9 @@
       Google Tag Manager: DESLIGADO enquanto VITE_GTM_ID estiver vazio no .env.
       Com um ID preenchido, carrega só fora de localhost/github.io (para a prévia não medir visitas),
       a não ser que a URL traga ?gtm_debug=x (Tag Assistant) ou ?track=1.
+      Carrega depois do evento "load" (no primeiro momento livre, no máximo 1,5 s depois), para não disputar
+      banda e CPU com a primeira tela no celular. Eventos empurrados antes disso ficam na fila do dataLayer
+      e são processados quando o GTM chega; os links de contato abrem em nova aba, então a página continua.
     -->
     <script>
       (function (w, d, s, l, i) {
@@ -89,11 +91,19 @@
         var preview = /(^localhost$|^127\.|\.github\.io$)/.test(w.location.hostname);
         var debug = /[?&](gtm_debug|track)=/.test(w.location.search);
         if (preview && !debug) return;
-        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-        var f = d.getElementsByTagName(s)[0], j = d.createElement(s);
-        j.async = true;
-        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i;
-        f.parentNode.insertBefore(j, f);
+        function load() {
+          w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+          var f = d.getElementsByTagName(s)[0], j = d.createElement(s);
+          j.async = true;
+          j.src = "https://www.googletagmanager.com/gtm.js?id=" + i;
+          f.parentNode.insertBefore(j, f);
+        }
+        function schedule() {
+          if (w.requestIdleCallback) w.requestIdleCallback(load, { timeout: 1500 });
+          else setTimeout(load, 1);
+        }
+        if (d.readyState === "complete") schedule();
+        else w.addEventListener("load", schedule, { once: true });
       })(window, document, "script", "dataLayer", "%VITE_GTM_ID%");
     </script>
 

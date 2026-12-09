@@ -2,6 +2,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import Lenis from "lenis";
+import { setLenis } from "./scroll";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -27,7 +28,8 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
  *
  * Os estados iniciais (escondido, fio recolhido, foto fechada) ficam no CSS, sob html.motion. A classe é
  * posta por um script no <head> (index.html) e sai sozinha em 4 s se este módulo não rodar: sem
- * JavaScript, ou com erro, o site aparece inteiro e parado.
+ * JavaScript, ou com erro, o site aparece inteiro e parado. Este arquivo é carregado à parte (import()
+ * no App), depois da primeira tela; o topo entra em CSS e não depende dele.
  */
 
 const HEADER_OFFSET = -72;
@@ -36,14 +38,6 @@ let lenis: Lenis | null = null;
 
 export function motionOn(): boolean {
   return typeof document !== "undefined" && document.documentElement.classList.contains("motion");
-}
-
-export function lockScroll(locked: boolean) {
-  if (lenis) {
-    if (locked) lenis.stop();
-    else lenis.start();
-  }
-  document.documentElement.style.overflow = locked ? "hidden" : "";
 }
 
 export function scrollToHash(hash: string) {
@@ -125,75 +119,104 @@ function scan(wrap: HTMLElement) {
   return tl;
 }
 
+/*
+ * A abertura do topo é CSS (styles.css, "Abertura do topo"): começa no primeiro quadro, sem esperar este
+ * arquivo. Aqui fica só o parallax da Sabrina na rolagem, em `transform` (o CSS usa `translate`/`scale`).
+ */
 function hero() {
   const root = document.getElementById("topo");
-  if (!root) return;
-  const title = root.querySelector<HTMLElement>('[data-hero="title"]');
-  const items = root.querySelectorAll('[data-hero="item"]');
-  const cells = root.querySelectorAll('[data-hero="cell"]');
-  const bg = root.querySelector("[data-portrait-bg]");
-  const person = root.querySelector<HTMLElement>("[data-portrait-person]");
-  const sign = root.querySelector("[data-portrait-sign]");
-  const arcs = Array.from(root.querySelectorAll<SVGPathElement>("[data-portrait-arc] path"));
-
-  // O arco do logo se desenha: traço do tamanho do caminho, deslocado até sumir.
-  arcs.forEach((p) => {
-    const len = p.getTotalLength();
-    gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
-  });
-  gsap.set("[data-portrait-arc]", { autoAlpha: 1 });
-
-  const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-  if (title) tl.add(revealLines(title), 0.05);
-  if (bg) tl.fromTo(bg, { clipPath: "inset(100% 0% 0% 0% round 22px)" }, { clipPath: "inset(0% 0% 0% 0% round 22px)", duration: 1.15, ease: "power3.inOut" }, 0.1);
-  if (arcs.length) tl.to(arcs, { strokeDashoffset: 0, duration: 1.7, ease: "power2.inOut", stagger: 0.15 }, 0.55);
-  if (person) tl.fromTo(person, { autoAlpha: 0, y: 70, scale: 1.04 }, { autoAlpha: 1, y: 0, scale: 1, duration: 1.5, ease: "power4.out" }, 0.45);
-  if (sign) tl.fromTo(sign, { clipPath: "inset(-20% 100% -20% 0%)" }, { clipPath: "inset(-20% 0% -20% 0%)", duration: 1.6, ease: "power2.inOut" }, 1.05);
-  tl.fromTo(items, { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 1, stagger: 0.1 }, 0.5);
-  tl.fromTo(cells, { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.08 }, 0.9);
-
-  // Na rolagem, a Sabrina sobe um pouco mais devagar que a moldura (profundidade).
-  if (person) {
-    gsap.to(person, { yPercent: -5, ease: "none", scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: true } });
-  }
+  const person = root?.querySelector<HTMLElement>("[data-portrait-person]");
+  if (!root || !person) return;
+  gsap.to(person, { yPercent: -5, ease: "none", scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: true } });
 }
 
+/*
+ * Disparo único quando o elemento entra na tela, no ponto `startPct` da altura da janela (o mesmo que
+ * `start: "top N%", once: true` do ScrollTrigger). IntersectionObserver não força layout: criar ~60
+ * ScrollTriggers de uma vez custava ~300 ms de CPU num celular médio (Lighthouse/PageSpeed, TBT).
+ * Elemento que já passou (página aberta no meio, link de âncora) dispara na hora.
+ */
+const observers = new Map<number, { io: IntersectionObserver; pending: WeakMap<Element, Array<() => void>> }>();
+let motionCtx: gsap.Context | null = null;
+
+function onEnter(el: Element, startPct: number, cb: () => void) {
+  // O rodapé sobe por trás do conteúdo (parallax) dentro de um overflow-hidden: os primeiros itens passam de
+  // "recortado" para "acima da tela" sem nunca ficar visíveis para o IntersectionObserver. Ali, ScrollTrigger
+  // (posição de rolagem, ignora o recorte); são só três elementos.
+  if (el.closest("[data-footer-inner]")) {
+    ScrollTrigger.create({ trigger: el, start: `top ${startPct}%`, once: true, onEnter: () => (motionCtx ? motionCtx.add(cb) : cb()) });
+    return;
+  }
+  // Perto do fim da página o topo do elemento pode nunca chegar à linha de disparo (a rolagem acaba antes):
+  // esses disparam assim que aparecem na tela. Só leituras de layout aqui, sem escrita no meio: custa um cálculo.
+  const vh = window.innerHeight;
+  const maxScroll = document.documentElement.scrollHeight - vh;
+  const topAtEnd = el.getBoundingClientRect().top + window.scrollY - maxScroll;
+  if (topAtEnd > (vh * startPct) / 100 - 8) startPct = 100;
+  let group = observers.get(startPct);
+  if (!group) {
+    const pending = new WeakMap<Element, Array<() => void>>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting && entry.boundingClientRect.top > 0) continue; // ainda abaixo do ponto
+          io.unobserve(entry.target);
+          const runs = pending.get(entry.target) ?? [];
+          pending.delete(entry.target);
+          for (const run of runs) {
+            if (motionCtx) motionCtx.add(run);
+            else run();
+          }
+        }
+      },
+      { rootMargin: `0px 0px -${100 - startPct}% 0px` },
+    );
+    group = { io, pending };
+    observers.set(startPct, group);
+  }
+  const list = group.pending.get(el);
+  if (list) list.push(cb);
+  else group.pending.set(el, [cb]);
+  group.io.observe(el);
+}
+
+function disconnectObservers() {
+  observers.forEach(({ io }) => io.disconnect());
+  observers.clear();
+}
+
+/* Os estados iniciais (escondido, fio recolhido) já vêm do CSS sob html.motion; aqui só se anima na entrada. */
 function reveals() {
   const outsideHero = (el: Element) => !el.closest("#topo");
 
   // Títulos linha a linha: quebra só na hora de entrar, com a largura do momento.
   gsap.utils.toArray<HTMLElement>('[data-reveal="lines"]').filter(outsideHero).forEach((el) => {
-    ScrollTrigger.create({ trigger: el, start: "top 88%", once: true, onEnter: () => revealLines(el) });
+    onEnter(el, 88, () => revealLines(el));
   });
 
   gsap.utils.toArray<HTMLElement>('[data-reveal]:not([data-reveal="lines"]):not([data-reveal="chars"])').filter(outsideHero).forEach((el) => {
-    gsap.fromTo(
-      el,
-      { autoAlpha: 0, y: 34 },
-      { autoAlpha: 1, y: 0, duration: 1.05, ease: "power3.out", delay: Number(el.dataset.delay || 0), scrollTrigger: { trigger: el, start: "top 90%", once: true } },
-    );
+    onEnter(el, 90, () => {
+      gsap.fromTo(el, { autoAlpha: 0, y: 34 }, { autoAlpha: 1, y: 0, duration: 1.05, ease: "power3.out", delay: Number(el.dataset.delay || 0) });
+    });
   });
 
   // Número gigante: caractere a caractere, por baixo de uma máscara.
   gsap.utils.toArray<HTMLElement>('[data-reveal="chars"]').forEach((el) => {
-    ScrollTrigger.create({
-      trigger: el,
-      start: "top 92%",
-      once: true,
-      onEnter: () => {
-        const split = SplitText.create(el, { type: "chars" });
-        gsap.set(el, { autoAlpha: 1 });
-        gsap.from(split.chars, { yPercent: 115, duration: 1, stagger: 0.035, ease: EASE_LINE, onComplete: () => split.revert() });
-      },
+    onEnter(el, 92, () => {
+      const split = SplitText.create(el, { type: "chars" });
+      gsap.set(el, { autoAlpha: 1 });
+      gsap.from(split.chars, { yPercent: 115, duration: 1, stagger: 0.035, ease: EASE_LINE, onComplete: () => split.revert() });
     });
   });
 
   gsap.utils.toArray<HTMLElement>("[data-stagger]").filter(outsideHero).forEach((el) => {
-    const children = Array.from(el.children) as HTMLElement[];
-    const lines = children.filter((c) => c.hasAttribute("data-draw"));
-    const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: "top 86%", once: true } });
-    tl.fromTo(children, { autoAlpha: 0, y: 28 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: "power3.out", stagger: 0.08 }, 0);
-    if (lines.length) tl.fromTo(lines, { "--draw": 0 }, { "--draw": 1, duration: 1.1, ease: "power3.inOut", stagger: 0.07 }, 0);
+    onEnter(el, 86, () => {
+      const children = Array.from(el.children) as HTMLElement[];
+      const lines = children.filter((c) => c.hasAttribute("data-draw"));
+      const tl = gsap.timeline();
+      tl.fromTo(children, { autoAlpha: 0, y: 28 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: "power3.out", stagger: 0.08 }, 0);
+      if (lines.length) tl.fromTo(lines, { "--draw": 0 }, { "--draw": 1, duration: 1.1, ease: "power3.inOut", stagger: 0.07 }, 0);
+    });
   });
 
   // Fios soltos (fora de uma cascata).
@@ -201,15 +224,14 @@ function reveals() {
     .toArray<HTMLElement>("[data-draw]")
     .filter((el) => outsideHero(el) && !el.parentElement?.hasAttribute("data-stagger"))
     .forEach((el) => {
-      gsap.fromTo(el, { "--draw": 0 }, { "--draw": 1, duration: 1.3, ease: "power3.inOut", scrollTrigger: { trigger: el, start: "top 92%", once: true } });
+      onEnter(el, 92, () => {
+        gsap.fromTo(el, { "--draw": 0 }, { "--draw": 1, duration: 1.3, ease: "power3.inOut" });
+      });
     });
 
   gsap.utils.toArray<HTMLElement>('[data-scan]:not([data-scan="load"])').forEach((wrap) => {
-    ScrollTrigger.create({
-      trigger: wrap,
-      start: "top 86%",
-      once: true,
-      onEnter: () => scan(wrap).delay(Number(wrap.dataset.scanDelay || 0)),
+    onEnter(wrap, 86, () => {
+      scan(wrap).delay(Number(wrap.dataset.scanDelay || 0));
     });
   });
 
@@ -414,6 +436,7 @@ export function initMotion(): () => void {
 
   ScrollTrigger.config({ ignoreMobileResize: true });
   lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 0.95 });
+  setLenis(lenis);
   if (document.documentElement.style.overflow === "hidden") lenis.stop();
   const raf = (time: number) => lenis?.raf(time * 1000);
   gsap.ticker.add(raf);
@@ -424,6 +447,7 @@ export function initMotion(): () => void {
   });
 
   const ctx = gsap.context(() => {});
+  motionCtx = ctx;
   const mm = magnetic();
   let alive = true;
   fontsReady().then(() => {
@@ -450,6 +474,8 @@ export function initMotion(): () => void {
 
   return () => {
     alive = false;
+    disconnectObservers();
+    motionCtx = null;
     ro.disconnect();
     window.clearTimeout(timer);
     mm.revert();
@@ -457,6 +483,7 @@ export function initMotion(): () => void {
     gsap.ticker.remove(raf);
     lenis?.destroy();
     lenis = null;
+    setLenis(null);
     unbindAnchors();
   };
 }

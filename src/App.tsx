@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { pushEvent } from "./data/site";
-import { initMotion } from "./lib/motion";
 import { CookieNotice, Header, MobileBar } from "./components/chrome";
 import { Hero } from "./sections/Hero";
 import { Certificates } from "./sections/Certificates";
@@ -18,7 +17,18 @@ import { Contact } from "./sections/Contact";
 import { Footer } from "./sections/Footer";
 
 export default function App() {
-  useEffect(() => initMotion(), []);
+  // Movimento (GSAP, Lenis) num arquivo à parte: não disputa banda nem CPU com a primeira tela no celular.
+  useEffect(() => {
+    let alive = true;
+    let dispose: (() => void) | undefined;
+    import("./lib/motion").then(({ initMotion }) => {
+      if (alive) dispose = initMotion();
+    });
+    return () => {
+      alive = false;
+      dispose?.();
+    };
+  }, []);
 
   useEffect(() => {
     // Quais partes da página o visitante chega a ver (uma vez por seção).
