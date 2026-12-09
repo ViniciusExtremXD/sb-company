@@ -37,7 +37,7 @@ export function Footer() {
 
         <div className="mt-12 grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
-            <Logo className="h-auto w-[180px]" />
+            <Logo sizes="180px" className="h-auto w-[180px]" />
             <p className="mt-6 max-w-[24rem] text-navy-100">
               Certificado digital e‑CPF e e‑CNPJ, A1 e A3, com orientação na escolha, emissão, suporte e renovação. Atendimento presencial em Nova Iguaçu (RJ) e on-line.
             </p>

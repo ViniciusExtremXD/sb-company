@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { CLINIC, assetUrl } from "../data/site";
 import { InstagramLink, PhoneCta, PrimaryCta, WhatsAppLink } from "../components/cta";
 import { CONTAINER } from "../components/ui";
@@ -18,10 +19,10 @@ export function Hero() {
           <h1 data-hero="title" className="h1 text-balance text-white lg:max-w-[15ch]">
             Certificado digital e{"‑"}CPF e e{"‑"}CNPJ, sem erro na escolha
           </h1>
-          <p data-hero="item" className="mt-6 max-w-[33rem] text-pretty text-[1.08rem] leading-relaxed text-navy-100 lg:mt-8 lg:text-[1.16rem]">
+          <p data-hero="item" style={{ "--hero-delay": 0.2 } as CSSProperties} className="mt-6 max-w-[33rem] text-pretty text-[1.08rem] leading-relaxed text-navy-100 lg:mt-8 lg:text-[1.16rem]">
             Você fala direto com a Sabrina: ela confere o que o seu sistema exige, indica o certificado certo, faz a emissão e orienta a renovação. Agente autorizada há {CLINIC.yearsInMarket} anos, com atendimento presencial em Nova Iguaçu (RJ) e on-line.
           </p>
-          <div data-hero="item" className="mt-9 flex flex-wrap items-center gap-3">
+          <div data-hero="item" style={{ "--hero-delay": 0.3 } as CSSProperties} className="mt-9 flex flex-wrap items-center gap-3">
             <PrimaryCta location="hero" tone="gold">
               Falar com a Sabrina
             </PrimaryCta>
@@ -41,8 +42,8 @@ export function Hero() {
                   <stop offset="1" stopColor="#E2B65A" stopOpacity="0.85" />
                 </linearGradient>
               </defs>
-              <path d="M-6 300 C 40 120, 250 40, 404 132" stroke="url(#arc-gold)" strokeWidth="3.5" strokeLinecap="round" />
-              <path d="M-6 340 C 60 170, 260 92, 404 178" stroke="url(#arc-gold)" strokeWidth="1.2" strokeLinecap="round" opacity="0.6" />
+              <path d="M-6 300 C 40 120, 250 40, 404 132" pathLength={1} stroke="url(#arc-gold)" strokeWidth="3.5" strokeLinecap="round" />
+              <path d="M-6 340 C 60 170, 260 92, 404 178" pathLength={1} stroke="url(#arc-gold)" strokeWidth="1.2" strokeLinecap="round" opacity="0.6" />
             </svg>
             <div className="portrait-clip absolute inset-0">
               <img
@@ -68,7 +69,7 @@ export function Hero() {
                 decoding="async"
                 className="w-[78%]"
               />
-              <figcaption data-hero="item" className="mt-1 text-[0.86rem] text-navy-100">
+              <figcaption data-hero="item" style={{ "--hero-delay": 1.1 } as CSSProperties} className="mt-1 text-[0.86rem] text-navy-100">
                 Responsável pela SB Company
               </figcaption>
             </div>
@@ -89,7 +90,7 @@ function InfoBand() {
   return (
     <div className="border-b border-rule bg-paper text-ink">
       <dl className={`${CONTAINER} grid grid-cols-2 gap-x-6 lg:grid-cols-[1.15fr_1fr_1fr_1.15fr] lg:gap-x-0`}>
-        <div data-hero="cell" className={`${cell} border-t-0`}>
+        <div data-hero="cell" style={{ "--hero-delay": 0.45 } as CSSProperties} className={`${cell} border-t-0`}>
           <dt className="label text-ink-muted">Certificados</dt>
           <dd>
             <span className={value}>e‑CPF a partir de R$&nbsp;130</span>
@@ -98,7 +99,7 @@ function InfoBand() {
             </a>
           </dd>
         </div>
-        <div data-hero="cell" className={cell}>
+        <div data-hero="cell" style={{ "--hero-delay": 0.53 } as CSSProperties} className={cell}>
           <dt className="label text-ink-muted">Atendimento</dt>
           <dd>
             <span className={value}>Nova Iguaçu (RJ) e on-line</span>
@@ -107,7 +108,7 @@ function InfoBand() {
             </a>
           </dd>
         </div>
-        <div data-hero="cell" className={`${cell} !col-span-1`}>
+        <div data-hero="cell" style={{ "--hero-delay": 0.61 } as CSSProperties} className={`${cell} !col-span-1`}>
           <dt className="label text-ink-muted">WhatsApp</dt>
           <dd>
             <WhatsAppLink location="faixa_info" className={`${value} nums -my-2.5 py-2.5 hover:underline hover:underline-offset-4`}>
@@ -116,7 +117,7 @@ function InfoBand() {
             <span className="mt-1 block text-[0.88rem] text-ink-muted">Também atende ligação</span>
           </dd>
         </div>
-        <div data-hero="cell" className={`${cell} !col-span-1`}>
+        <div data-hero="cell" style={{ "--hero-delay": 0.69 } as CSSProperties} className={`${cell} !col-span-1`}>
           <dt className="label text-ink-muted">Instagram</dt>
           <dd>
             <InstagramLink location="faixa_info" className={`${value} -my-2.5 break-all py-2.5 hover:underline hover:underline-offset-4`}>

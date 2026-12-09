@@ -1,14 +1,10 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import gsap from "gsap";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { InstagramLogo, Phone, ShieldCheck, WhatsappLogo } from "@phosphor-icons/react";
 import { CLINIC, NAV_LINKS, assetUrl, pushEvent } from "../data/site";
-import { lockScroll } from "../lib/motion";
+import { lockScroll } from "../lib/scroll";
 import { InstagramLink, PhoneLink, Roll, WhatsAppLink } from "./cta";
 import { Logo } from "./brand";
 import { CONTAINER } from "./ui";
-
-/* useLayoutEffect só no navegador (o HTML é pré-renderizado no build). */
-const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 /* ───────────── Faixa de serviço e cabeçalho (azul-marinho: o logo é feito para fundo escuro) ───────────── */
 
@@ -16,23 +12,8 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
-  const tl = useRef<gsap.core.Timeline | null>(null);
-
-  // Menu do celular: a cortina desce do cabeçalho e os links sobem um a um. Fechar toca ao contrário.
-  useIsoLayoutEffect(() => {
-    const menu = menuRef.current;
-    if (!menu) return;
-    const ctx = gsap.context(() => {
-      gsap.set(menu, { autoAlpha: 0 });
-      tl.current = gsap
-        .timeline({ paused: true })
-        .set(menu, { autoAlpha: 1 })
-        .fromTo(menu, { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.7, ease: "power3.inOut" })
-        .fromTo(menu.querySelectorAll("[data-menu-item]"), { yPercent: 60, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.6, stagger: 0.05, ease: "power3.out" }, 0.3);
-    });
-    return () => ctx.revert();
-  }, []);
-
+  // Menu do celular: a cortina desce do cabeçalho e os links sobem um a um. É CSS (styles.css, "Menu do
+  // celular"), guiado por data-menu no cabeçalho: o GSAP fica fora do carregamento inicial.
   useEffect(() => {
     const header = headerRef.current;
     const menu = menuRef.current;
@@ -41,9 +22,6 @@ export function Header() {
     if (open) {
       header.dataset.hidden = "false";
       menu.style.top = `${header.getBoundingClientRect().bottom}px`;
-      tl.current?.timeScale(1).play();
-    } else {
-      tl.current?.timeScale(1.6).reverse();
     }
     menu.toggleAttribute("inert", !open);
     if (!open) return;
@@ -126,17 +104,17 @@ export function Header() {
           </div>
         </nav>
 
-        <div ref={menuRef} id="menu-mobile" className="sb-night invisible fixed inset-x-0 bottom-0 top-[72px] flex flex-col overflow-y-auto xl:hidden" data-lenis-prevent>
+        <div ref={menuRef} id="menu-mobile" className="sb-night fixed inset-x-0 bottom-0 top-[72px] flex flex-col overflow-y-auto xl:hidden" data-lenis-prevent>
           <ul className={`${CONTAINER} w-full`}>
-            {NAV_LINKS.map((l) => (
+            {NAV_LINKS.map((l, i) => (
               <li key={l.href} className="overflow-hidden border-b border-white/10">
-                <a href={l.href} data-menu-item onClick={() => setOpen(false)} className="flex min-h-[60px] items-center text-[1.2rem] font-medium text-white">
+                <a href={l.href} data-menu-item style={{ "--i": i } as CSSProperties} onClick={() => setOpen(false)} className="flex min-h-[60px] items-center text-[1.2rem] font-medium text-white">
                   {l.label}
                 </a>
               </li>
             ))}
           </ul>
-          <div data-menu-item className={`${CONTAINER} mt-auto grid w-full gap-3 pb-8 pt-8`}>
+          <div data-menu-item style={{ "--i": NAV_LINKS.length } as CSSProperties} className={`${CONTAINER} mt-auto grid w-full gap-3 pb-8 pt-8`}>
             <p className="text-[0.95rem] text-navy-100">Certificado digital e‑CPF e e‑CNPJ. Presencial em Nova Iguaçu (RJ) e on-line.</p>
             <WhatsAppLink location="menu_mobile" onClick={() => setOpen(false)} className="btn bg-gold-400 text-navy-700">
               <WhatsappLogo weight="fill" className="h-5 w-5" /> Falar no WhatsApp
