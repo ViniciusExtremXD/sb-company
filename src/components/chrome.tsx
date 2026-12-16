@@ -219,7 +219,7 @@ export function CookieNotice() {
     <div ref={ref} role="region" aria-label="Aviso de cookies" className="slide-up fixed inset-x-0 bottom-0 z-[45] border-t border-rule bg-white shadow-[0_-10px_30px_-18px_rgba(23,33,97,0.35)]">
       <div className={`${CONTAINER} flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3 text-[0.88rem]`}>
         <p className="min-w-0 flex-1 leading-snug text-ink-muted">
-          Este site só usa cookies de medição com a sua permissão.{" "}
+          Usamos cookies de medição para acompanhar o atendimento e melhorar o site.{" "}
           <a href={assetUrl("politica-de-privacidade.html")} className="font-medium text-navy-500 underline underline-offset-4">
             Política de privacidade
           </a>

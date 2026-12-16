@@ -53,25 +53,24 @@
     <meta property="og:image:alt" content="Logo da SB Company Certificado Digital ao lado de uma foto da Sabrina Bastos" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Consent Mode v2 (LGPD): tudo negado até o visitante aceitar no aviso de cookies -->
+    <!-- Consent Mode v2 (LGPD): medição liberada por padrão (opt-out nas preferências de cookies) para preservar o gclid desde o primeiro clique -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() { dataLayer.push(arguments); }
       gtag("consent", "default", {
-        ad_storage: "denied",
-        ad_user_data: "denied",
-        ad_personalization: "denied",
-        analytics_storage: "denied",
-        personalization_storage: "denied",
+        ad_storage: "granted",
+        ad_user_data: "granted",
+        ad_personalization: "granted",
+        analytics_storage: "granted",
+        personalization_storage: "granted",
         functionality_storage: "granted",
         security_storage: "granted",
         wait_for_update: 500,
       });
       gtag("set", "url_passthrough", true);
-      gtag("set", "ads_data_redaction", true);
       try {
-        if (localStorage.getItem("sbcompany-consent") === "granted") {
-          gtag("consent", "update", { ad_storage: "granted", ad_user_data: "granted", ad_personalization: "granted", analytics_storage: "granted", personalization_storage: "granted" });
+        if (localStorage.getItem("sbcompany-consent") === "denied") {
+          gtag("consent", "update", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied", personalization_storage: "denied" });
         }
       } catch (e) {}
     </script>
