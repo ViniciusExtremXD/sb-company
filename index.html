@@ -83,7 +83,7 @@
       Quando carrega:
       - Visita de anúncio (gclid, gbraid, wbraid, fbclid, msclkid ou utm_medium pago): na hora. É o tráfego que
         gera conversão, e quem toca no WhatsApp no primeiro segundo sai do navegador antes de um GTM atrasado chegar.
-      - Primeiro toque, clique, tecla ou rolagem: na hora (o clique no contato também chama __sbLoadGtm).
+      - Primeiro toque, clique, tecla ou roda do mouse: na hora (o clique no contato também chama __sbLoadGtm).
       - Senão, depois do evento "load" (no primeiro momento livre, no máximo 1,5 s depois), para não disputar
         banda e CPU com a primeira tela no celular (o teste do PageSpeed não traz gclid nem toca na página).
       Eventos empurrados antes disso ficam na fila do dataLayer e são processados quando o GTM chega.
@@ -96,7 +96,8 @@
         var debug = /[?&](gtm_debug|track)=/.test(w.location.search);
         if (preview && !debug) return;
         var started = false;
-        var firstInput = ["pointerdown", "touchstart", "keydown", "scroll"];
+        // Só gestos de gente: o evento "scroll" dispara sozinho no celular ao abrir (y=0), e carregaria o GTM cedo para todos.
+        var firstInput = ["pointerdown", "touchstart", "keydown", "wheel"];
         function load() {
           if (started) return;
           started = true;
