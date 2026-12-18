@@ -78,5 +78,8 @@ com `index, follow`, `robots.txt` liberado e `sitemap.xml`; as prévias no githu
    (conversão) só em WhatsApp e telefone; `section_view` por seção; `video_play`. Consent Mode v2 já configurado.
    Consentimento: concedido por padrão (opt-out em "Recusar"), sem `wait_for_update`. O GTM carrega na hora em visita
    de anúncio (gclid/gbraid/wbraid/utm_medium pago) e no primeiro toque, tecla ou roda do mouse; sem isso, depois do `load` (PageSpeed).
-   O clique de contato também força o carregamento (`window.__sbLoadGtm`). Teste sem gerar conversão falsa: abrir com
-   `?gclid=TESTE` e bloquear googleadservices.com / google-analytics.com no DevTools antes de clicar.
+   O clique de contato também força o carregamento (`window.__sbLoadGtm`). Teste sem sujar os dados: no DevTools
+   (Network > Request blocking) bloquear TODO domínio do Google menos googletagmanager.com: `*google.com/*`,
+   `*google.com.br/*`, `*googleadservices.com*`, `*google-analytics.com*`, `*analytics.google.com*`, `*doubleclick.net*`.
+   Bloquear só googleadservices e google-analytics não basta: o gtag reenvia por www.google.com/g/collect (GA4) e
+   www.google.com/measurement/conversion (Ads). Em 17/12/2026 ~22h entraram ~30 visitas de teste no GA4 por isso.
