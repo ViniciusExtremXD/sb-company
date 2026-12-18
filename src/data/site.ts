@@ -114,6 +114,8 @@ export function trackLead(channel: LeadChannel, location: string) {
   const now = Date.now();
   if (now - (lastLead[channel] ?? 0) < 2000) return;
   lastLead[channel] = now;
+  // Se o GTM ainda não chegou (clique logo ao abrir), começa a carregar agora: os eventos abaixo esperam na fila.
+  (window as unknown as { __sbLoadGtm?: () => void }).__sbLoadGtm?.();
   const lead_id = newLeadId();
   pushEvent("lead_click", { lead_channel: channel, lead_location: location, lead_id });
   if (channel === "whatsapp" || channel === "phone") pushEvent("generate_lead", { method: channel, link_location: location, lead_id });

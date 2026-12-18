@@ -76,3 +76,7 @@ com `index, follow`, `robots.txt` liberado e `sitemap.xml`; as prévias no githu
 5. Medição: GTM `GTM-NNJKHD5S` (conta 6436254306), GA4 `G-NZK31WLKBB` (propriedade 568328427),
    Google Ads 666-876-6384. Eventos no dataLayer: `lead_click` em todo clique de contato; `generate_lead`
    (conversão) só em WhatsApp e telefone; `section_view` por seção; `video_play`. Consent Mode v2 já configurado.
+   Consentimento: concedido por padrão (opt-out em "Recusar"), sem `wait_for_update`. O GTM carrega na hora em visita
+   de anúncio (gclid/gbraid/wbraid/utm_medium pago) e no primeiro toque ou rolagem; sem isso, depois do `load` (PageSpeed).
+   O clique de contato também força o carregamento (`window.__sbLoadGtm`). Teste sem gerar conversão falsa: abrir com
+   `?gclid=TESTE` e bloquear googleadservices.com / google-analytics.com no DevTools antes de clicar.

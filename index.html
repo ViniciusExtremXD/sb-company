@@ -65,8 +65,9 @@
         personalization_storage: "granted",
         functionality_storage: "granted",
         security_storage: "granted",
-        wait_for_update: 500,
       });
+      // Sem wait_for_update: com o padrão "granted", a única atualização possível (recusa salva) vem logo abaixo,
+      // no mesmo instante. Esperar 500 ms só atrasava a conversão de quem toca no WhatsApp logo ao abrir.
       gtag("set", "url_passthrough", true);
       try {
         if (localStorage.getItem("sbcompany-consent") === "denied") {
@@ -79,9 +80,13 @@
       Google Tag Manager: DESLIGADO enquanto VITE_GTM_ID estiver vazio no .env.
       Com um ID preenchido, carrega só fora de localhost/github.io (para a prévia não medir visitas),
       a não ser que a URL traga ?gtm_debug=x (Tag Assistant) ou ?track=1.
-      Carrega depois do evento "load" (no primeiro momento livre, no máximo 1,5 s depois), para não disputar
-      banda e CPU com a primeira tela no celular. Eventos empurrados antes disso ficam na fila do dataLayer
-      e são processados quando o GTM chega; os links de contato abrem em nova aba, então a página continua.
+      Quando carrega:
+      - Visita de anúncio (gclid, gbraid, wbraid, fbclid, msclkid ou utm_medium pago): na hora. É o tráfego que
+        gera conversão, e quem toca no WhatsApp no primeiro segundo sai do navegador antes de um GTM atrasado chegar.
+      - Primeiro toque, clique, tecla ou rolagem: na hora (o clique no contato também chama __sbLoadGtm).
+      - Senão, depois do evento "load" (no primeiro momento livre, no máximo 1,5 s depois), para não disputar
+        banda e CPU com a primeira tela no celular (o teste do PageSpeed não traz gclid nem toca na página).
+      Eventos empurrados antes disso ficam na fila do dataLayer e são processados quando o GTM chega.
     -->
     <script>
       (function (w, d, s, l, i) {
@@ -90,13 +95,22 @@
         var preview = /(^localhost$|^127\.|\.github\.io$)/.test(w.location.hostname);
         var debug = /[?&](gtm_debug|track)=/.test(w.location.search);
         if (preview && !debug) return;
+        var started = false;
+        var firstInput = ["pointerdown", "touchstart", "keydown", "scroll"];
         function load() {
+          if (started) return;
+          started = true;
+          for (var k = 0; k < firstInput.length; k++) w.removeEventListener(firstInput[k], load, true);
           w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
           var f = d.getElementsByTagName(s)[0], j = d.createElement(s);
           j.async = true;
           j.src = "https://www.googletagmanager.com/gtm.js?id=" + i;
           f.parentNode.insertBefore(j, f);
         }
+        w.__sbLoadGtm = load;
+        var q = w.location.search;
+        if (/[?&](gclid|gbraid|wbraid|fbclid|msclkid)=/.test(q) || /[?&]utm_medium=(cpc|ppc|paid|pago)/i.test(q)) return load();
+        for (var n = 0; n < firstInput.length; n++) w.addEventListener(firstInput[n], load, { capture: true, passive: true });
         function schedule() {
           if (w.requestIdleCallback) w.requestIdleCallback(load, { timeout: 1500 });
           else setTimeout(load, 1);
