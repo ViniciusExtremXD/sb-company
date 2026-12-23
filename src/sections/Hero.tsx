@@ -93,7 +93,7 @@ function InfoBand() {
         <div data-hero="cell" style={{ "--hero-delay": 0.45 } as CSSProperties} className={`${cell} border-t-0`}>
           <dt className="label text-ink-muted">Certificados</dt>
           <dd>
-            <span className={value}>e‑CPF a partir de R$&nbsp;130</span>
+            <span className={value}>e‑CPF a partir de R$&nbsp;165</span>
             <a href="#precos" className={sub}>
               Ver tabela de preços
             </a>

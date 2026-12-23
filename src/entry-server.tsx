@@ -40,7 +40,7 @@ export function structuredData() {
       addressCountry: "BR",
     },
     hasMap: CLINIC.mapsUrl,
-    priceRange: "R$ 130 a R$ 490",
+    priceRange: "R$ 165 a R$ 490",
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Certificados digitais",
