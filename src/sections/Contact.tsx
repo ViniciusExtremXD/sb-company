@@ -1,6 +1,6 @@
 import { EnvelopeSimple, InstagramLogo, MapPin, Phone, WhatsappLogo } from "@phosphor-icons/react";
-import { CLINIC, photo } from "../data/site";
-import { EmailLink, InstagramLink, MapsLink, PhoneLink, PrimaryCta, WhatsAppLink } from "../components/cta";
+import { CLINIC, VISIT_WA_MESSAGE, photo } from "../data/site";
+import { EmailLink, InstagramLink, PhoneLink, PrimaryCta, WhatsAppLink } from "../components/cta";
 import { SECTION_GRID, SectionHead } from "../components/ui";
 
 /* Contato: os canais da SB Company em linhas grandes, cada uma clicável inteira. */
@@ -9,12 +9,11 @@ export function Contact() {
   const label = "text-[0.9rem] text-ink-muted";
   const value = "nums mt-0.5 block text-[clamp(1.15rem,3.2vw,1.55rem)] font-medium leading-tight text-navy-500";
   const icon = "h-7 w-7 shrink-0 text-navy-500 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5";
-  const a = CLINIC.address;
   return (
     <section id="contato" className="border-t border-rule bg-paper py-16 sm:py-20 lg:py-28">
       <div className={SECTION_GRID}>
         <SectionHead title="Fale com a SB Company">
-          <p>Atendimento presencial em Nova Iguaçu (RJ) e on-line. Chame no WhatsApp para combinar a emissão, a renovação ou tirar uma dúvida.</p>
+          <p>Atendimento on-line ou presencial. Quando precisa ser presencial, a Sabrina vai até você. Chame no WhatsApp para combinar a emissão, a renovação ou tirar uma dúvida.</p>
           <div className="mt-7 flex flex-wrap gap-3">
             <PrimaryCta location="contato">Falar no WhatsApp</PrimaryCta>
             {CLINIC.instagramHandle && (
@@ -50,16 +49,16 @@ export function Contact() {
               <EnvelopeSimple weight="fill" className={icon} />
             </EmailLink>
           )}
-          <MapsLink location="contato_lista" className={row} aria-label={`Abrir no mapa: ${a.street}, ${a.district}, ${a.city}`}>
+          <WhatsAppLink message={VISIT_WA_MESSAGE} location="contato_presencial" className={row}>
             <span className="min-w-0">
               <span className={label}>Atendimento presencial</span>
-              <span className={value}>{a.street}</span>
-              <span className="mt-1 block text-[0.95rem] text-ink-muted">
-                {a.district}, {a.city} ({a.state}), CEP {a.cep}. <span className="text-navy-500 underline underline-offset-4">Abrir no mapa</span>
+              <span className={value}>A Sabrina vai até você</span>
+              <span className="mt-1 block text-pretty text-[0.95rem] text-ink-muted">
+                Valor sob consulta, conforme o local e o deslocamento. <span className="text-navy-500 underline underline-offset-4">Consultar no WhatsApp</span>
               </span>
             </span>
             <MapPin weight="fill" className={icon} />
-          </MapsLink>
+          </WhatsAppLink>
           <InstagramLink location="contato_lista" className={row}>
             <span className="min-w-0">
               <span className={label}>Instagram</span>
@@ -80,8 +79,8 @@ export function Contact() {
               />
             </div>
             <figcaption>
-              <span className="block text-[1.12rem] font-medium leading-snug text-navy-500">Vai ser presencial?</span>
-              <span className="mt-1 block text-pretty text-[0.96rem] text-ink-muted">Aproveite e venha tomar um café com a Sabrina enquanto ela cuida do seu certificado.</span>
+              <span className="block text-[1.12rem] font-medium leading-snug text-navy-500">Vai ser on-line?</span>
+              <span className="mt-1 block text-pretty text-[0.96rem] text-ink-muted">Aproveite e tome o seu café enquanto a Sabrina cuida do seu certificado.</span>
             </figcaption>
           </figure>
           <div className="py-5 text-[0.96rem] text-ink-muted">

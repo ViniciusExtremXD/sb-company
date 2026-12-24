@@ -22,16 +22,13 @@ export const CLINIC = {
   instagramHandle: "sabrinabastos.sbcompany",
   /* "Agente autorizada, 15 anos no mercado" (arte "Comprou o certificado errado?"). */
   yearsInMarket: 15,
-  /* Atendimento presencial (mensagem da Sabrina no grupo, 08/12). */
+  /*
+   * Só cidade e estado. O endereço completo saiu do site a pedido da Sabrina (áudios de 23/12/2026, no grupo):
+   * é residencial. Não publicar rua, número, bairro nem CEP. No presencial, ela vai até o cliente,
+   * com valor sob consulta por causa do deslocamento.
+   */
   city: "Nova Iguaçu",
-  address: {
-    street: "Endereço removido",
-    district: "Bairro removido",
-    city: "Nova Iguaçu",
-    state: "RJ",
-    cep: "00000-000",
-  },
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Endereço removido, Bairro removido, Nova Iguaçu - RJ, 00000-000"),
+  state: "RJ",
 };
 
 /* Em texto corrido, o telefone não quebra no meio. O JSON-LD usa o texto original. */
@@ -78,6 +75,7 @@ export const RENEW_WA_MESSAGE = "Olá, Sabrina! Vim pelo site da SB Company e qu
 export const PARTNER_WA_MESSAGE = "Olá, Sabrina! Vim pelo site da SB Company. Sou contador(a) e quero ser parceiro(a).";
 export const PRICE_WA_MESSAGE = "Olá, Sabrina! Vim pelo site da SB Company e quero emitir um certificado da tabela de preços.";
 export const SUPPORT_WA_MESSAGE = "Olá, Sabrina! Vim pelo site da SB Company e preciso de suporte com meu certificado digital.";
+export const VISIT_WA_MESSAGE = "Olá, Sabrina! Vim pelo site da SB Company e quero saber o valor do atendimento presencial. Meu bairro e cidade: ";
 
 export function buildWhatsAppUrl(message: string = DEFAULT_WA_MESSAGE): string {
   return `https://wa.me/${CLINIC.whatsappNumber}?text=${encodeURIComponent(withOrigin(message))}`;
@@ -91,7 +89,7 @@ function withOrigin(message: string): string {
 
 /* ───────────────────────── Medição (ver README, "Medição") ───────────────────────── */
 
-export type LeadChannel = "whatsapp" | "phone" | "maps" | "email" | "instagram";
+export type LeadChannel = "whatsapp" | "phone" | "email" | "instagram";
 
 export function pushEvent(event: string, params: Record<string, string | number | undefined> = {}) {
   if (typeof window === "undefined") return;
@@ -347,7 +345,7 @@ export const VALID_BENEFITS = [
 export const SERVICE = [
   { title: "Orientação na escolha", text: "Ajuda para escolher o certificado ideal para o seu caso." },
   { title: "Atendimento personalizado", text: "Você fala direto com a Sabrina, do começo ao fim." },
-  { title: "Presencial e on-line", text: "Em Nova Iguaçu (RJ) ou on-line, do jeito que for melhor para você." },
+  { title: "On-line ou presencial", text: "No presencial, a Sabrina vai até você, com valor sob consulta conforme o local." },
   { title: "Suporte completo", text: "Emissão, renovação e ajuda quando o certificado der problema." },
 ];
 
@@ -386,7 +384,7 @@ export const FAQ = [
   { q: "Quanto custa o certificado digital?", a: "e-CPF A1 por R$ 165 e e-CNPJ A1 por R$ 190. O A3 sem mídia sai por R$ 250 (e-CPF) e R$ 380 (e-CNPJ). Com token, o A3 de 2 anos custa R$ 340 (e-CPF) e R$ 450 (e-CNPJ); o de 3 anos, R$ 400 e R$ 490, conforme disponibilidade. Certificados de médicos, engenheiros e outros profissionais liberais são sob consulta." },
   { q: "Posso deixar meu certificado com outra pessoa?", a: "Não. O certificado é intransferível: é a sua identidade digital, como um cartão de crédito com a senha. Nas mãos de terceiros, pode trazer problemas para você e para a sua empresa." },
   { q: "Para que serve o certificado digital?", a: "Para assinar documentos com validade jurídica, acessar sistemas do governo, como Receita e e-Social, entregar declarações e fazer outras operações que exigem identificação digital." },
-  { q: "O atendimento é presencial ou on-line?", a: `Os dois. O presencial é em Nova Iguaçu (RJ), no Bairro removido. Fale com a Sabrina no WhatsApp ${CLINIC.phoneDisplay} e combine a forma que for melhor para você.` },
+  { q: "O atendimento é presencial ou on-line?", a: `Os dois. Quando precisa ser presencial, a Sabrina vai até você. O valor é sob consulta, porque depende do local e do custo do deslocamento. Chame no WhatsApp ${CLINIC.phoneDisplay} e diga onde você está.` },
   { q: "Meu certificado deu erro no sistema de nota eletrônica. E agora?", a: "Nem sempre o problema é o certificado. Chame no WhatsApp que a Sabrina ajuda a descobrir a causa e resolver." },
   { q: "Quando devo renovar?", a: "Antes do vencimento. A Sabrina avisa os clientes cerca de um mês antes, e renovar com antecedência evita bloqueios, multas e interrupções no seu negócio." },
   { q: "Sou contador. Posso indicar meus clientes?", a: "Pode. A SB Company tem parceria com contadores: você indica os clientes para emitir ou renovar o certificado e recebe comissão. Chame a Sabrina no WhatsApp para combinar." },

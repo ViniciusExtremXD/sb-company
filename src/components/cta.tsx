@@ -3,7 +3,7 @@ import { ArrowRight, Phone, WhatsappLogo } from "@phosphor-icons/react";
 import { CLINIC, buildWhatsAppUrl, trackLead } from "../data/site";
 
 /*
- * Todo CTA de contato é um <a href> de verdade (wa.me, tel:, Google Maps, mailto:), para que gatilhos
+ * Todo CTA de contato é um <a href> de verdade (wa.me, tel:, mailto:), para que gatilhos
  * de clique em link do GTM funcionem. Cada clique também vai ao dataLayer por trackLead(),
  * só com o canal e o lugar do site (nunca dado pessoal).
  */
@@ -39,25 +39,6 @@ export function PhoneLink({ location, children, onClick, ...rest }: AnchorProps 
       data-lead-location={location}
       onClick={(e) => {
         trackLead("phone", location);
-        onClick?.(e);
-      }}
-      {...rest}
-    >
-      {children}
-    </a>
-  );
-}
-
-export function MapsLink({ location, children, onClick, ...rest }: AnchorProps & { location: string }) {
-  return (
-    <a
-      href={CLINIC.mapsUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      data-lead-channel="maps"
-      data-lead-location={location}
-      onClick={(e) => {
-        trackLead("maps", location);
         onClick?.(e);
       }}
       {...rest}

@@ -20,7 +20,7 @@ export function Hero() {
             Certificado digital e{"‑"}CPF e e{"‑"}CNPJ, sem erro na escolha
           </h1>
           <p data-hero="item" style={{ "--hero-delay": 0.2 } as CSSProperties} className="mt-6 max-w-[33rem] text-pretty text-[1.08rem] leading-relaxed text-navy-100 lg:mt-8 lg:text-[1.16rem]">
-            Você fala direto com a Sabrina: ela confere o que o seu sistema exige, indica o certificado certo, faz a emissão e orienta a renovação. Agente autorizada há {CLINIC.yearsInMarket} anos, com atendimento presencial em Nova Iguaçu (RJ) e on-line.
+            Você fala direto com a Sabrina: ela confere o que o seu sistema exige, indica o certificado certo, faz a emissão e orienta a renovação. Agente autorizada há {CLINIC.yearsInMarket} anos em Nova Iguaçu (RJ), atende on-line ou vai até você.
           </p>
           <div data-hero="item" style={{ "--hero-delay": 0.3 } as CSSProperties} className="mt-9 flex flex-wrap items-center gap-3">
             <PrimaryCta location="hero" tone="gold">
@@ -102,9 +102,9 @@ function InfoBand() {
         <div data-hero="cell" style={{ "--hero-delay": 0.53 } as CSSProperties} className={cell}>
           <dt className="label text-ink-muted">Atendimento</dt>
           <dd>
-            <span className={value}>Nova Iguaçu (RJ) e on-line</span>
+            <span className={value}>On-line ou até você</span>
             <a href="#contato" className={sub}>
-              Endereço e mapa
+              Como é o presencial
             </a>
           </dd>
         </div>

@@ -23,7 +23,7 @@ export function structuredData() {
     name: CLINIC.fullName,
     alternateName: CLINIC.name,
     description:
-      "Agente autorizada de certificação digital há 15 anos. Emissão de certificado digital e-CPF e e-CNPJ, A1 e A3, com orientação na escolha, suporte e renovação. Atendimento presencial e on-line.",
+      "Agente autorizada de certificação digital há 15 anos. Emissão de certificado digital e-CPF e e-CNPJ, A1 e A3, com orientação na escolha, suporte e renovação. Atendimento on-line e presencial, com visita até o cliente (valor sob consulta).",
     url: SITE,
     image: `${SITE}og-image.jpg`,
     logo: `${SITE}logo-sb.webp`,
@@ -33,13 +33,10 @@ export function structuredData() {
     areaServed: [{ "@type": "City", name: "Nova Iguaçu" }, { "@type": "Country", name: "Brasil" }],
     address: {
       "@type": "PostalAddress",
-      streetAddress: CLINIC.address.street,
-      addressLocality: CLINIC.address.city,
-      addressRegion: CLINIC.address.state,
-      postalCode: CLINIC.address.cep,
+      addressLocality: CLINIC.city,
+      addressRegion: CLINIC.state,
       addressCountry: "BR",
     },
-    hasMap: CLINIC.mapsUrl,
     priceRange: "R$ 165 a R$ 490",
     hasOfferCatalog: {
       "@type": "OfferCatalog",
